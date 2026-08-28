@@ -154,41 +154,68 @@ img { display: block; max-width: 100%; }
 
 /* ---------- Hero ---------- */
 .hero {
-  position: relative; padding: 90px 6% 40px; overflow: hidden;
+  position: relative; min-height: 100vh; padding: 130px 6% 60px; overflow: hidden;
   display: flex; flex-direction: column; align-items: center; text-align: center;
+  justify-content: center;
 }
 .hero-glow {
-  position: absolute; top: -20%; left: 50%; transform: translateX(-50%);
-  width: 1300px; height: 800px; z-index: 0; pointer-events: none;
-  background: radial-gradient(ellipse at center, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.03) 40%, transparent 70%);
+  position: absolute; top: 8%; left: 50%; transform: translateX(-50%);
+  width: 1000px; height: 1000px; z-index: 0; pointer-events: none;
+  background: radial-gradient(circle at center, rgba(255,255,255,0.11) 0%, rgba(255,255,255,0.02) 45%, transparent 70%);
 }
 .eyebrow-pill {
   position: relative; z-index: 1;
   display: inline-flex; align-items: center; gap: 8px;
   background: var(--surface); border: 1px solid var(--line);
   padding: 7px 16px; border-radius: 100px;
-  font-size: 0.78rem; color: var(--ink-dim); font-weight: 500; margin-bottom: 30px;
+  font-size: 0.78rem; color: var(--ink-dim); font-weight: 500; margin-bottom: 24px;
   box-shadow: 0 2px 14px rgba(0,0,0,0.35);
 }
 .eyebrow-pill .dot { width: 6px; height: 6px; border-radius: 50%; background: linear-gradient(145deg,#fff,#8a8d94); }
+.vertical-label {
+  position: absolute; left: 4%; top: 50%; transform: translateY(-50%) rotate(-90deg);
+  transform-origin: left center;
+  font-family: var(--font-display); font-size: 0.68rem; letter-spacing: 0.32em;
+  color: var(--ink-faint); text-transform: uppercase; white-space: nowrap;
+  display: flex; align-items: center; gap: 12px; z-index: 1;
+}
+.vertical-label::before { content: ''; width: 26px; height: 1px; background: var(--ink-faint); }
+
+.hero-coin-stage {
+  position: relative; width: 440px; height: 440px; margin-bottom: -70px;
+  perspective: 1600px; z-index: 0;
+}
+.hero-coin-stage .badge-3d-scene {
+  position: absolute; top: 50%; left: 50%; width: 340px; height: 340px;
+  transform: translate(-50%,-50%); animation: badgeRotate 18s linear infinite;
+}
+.hero-coin-stage .badge-ring-orbit { position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%); border: 1px solid var(--line); border-radius: 50%; }
+.hero-coin-stage .orbit-1 { width: 470px; height: 470px; animation: orbitSpin 34s linear infinite; }
+.hero-coin-stage .orbit-2 { width: 560px; height: 560px; border-color: #17171a; animation: orbitSpin 50s linear infinite reverse; }
 
 .hero-title {
   position: relative; z-index: 1;
-  font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(2.6rem, 6.5vw, 5.2rem);
-  line-height: 1.04; letter-spacing: -0.015em;
-  max-width: 900px; margin-bottom: 26px;
+  font-family: var(--font-display); font-weight: 700;
+  font-size: clamp(2.6rem, 7.2vw, 5.8rem);
+  line-height: 0.98; letter-spacing: -0.02em;
+  max-width: 980px; margin-bottom: 26px;
+}
+.hero-title .outline-text {
+  -webkit-text-stroke: 1.5px var(--metal-2);
+  color: transparent;
+  display: block;
 }
 .hero-title .metal-text {
   background: linear-gradient(180deg, var(--metal-1) 0%, var(--metal-2) 45%, var(--metal-4) 100%);
   -webkit-background-clip: text; background-clip: text; color: transparent;
+  display: block;
 }
 .hero-sub {
   position: relative; z-index: 1;
-  color: var(--ink-dim); font-size: 1.15rem; max-width: 520px; margin-bottom: 44px;
+  color: var(--ink-dim); font-size: 1.1rem; max-width: 480px; margin-bottom: 40px;
 }
 
-.hero-actions { position: relative; z-index: 1; display: flex; gap: 14px; margin-bottom: 90px; flex-wrap: wrap; justify-content: center; }
+.hero-actions { position: relative; z-index: 1; display: flex; gap: 14px; margin-bottom: 40px; flex-wrap: wrap; justify-content: center; }
 .btn-dark {
   background: linear-gradient(155deg, var(--metal-1), var(--metal-3)); color: #0a0a0a; padding: 15px 28px; border-radius: 100px;
   font-weight: 600; font-size: 0.92rem; transition: transform 0.3s, box-shadow 0.3s; display: inline-block;
@@ -201,35 +228,10 @@ img { display: block; max-width: 100%; }
 }
 .btn-outline:hover { background: var(--surface); }
 
-/* Floating 3D badge stage */
-.hero-stage {
-  position: relative; width: 100%; max-width: 640px; height: 460px;
-  z-index: 1; perspective: 1400px;
-}
-.hero-pedestal-line {
-  position: absolute; bottom: 78px; left: 50%; transform: translateX(-50%);
-  width: 380px; height: 1px;
-  background: linear-gradient(90deg, transparent, var(--metal-2) 20%, var(--metal-1) 50%, var(--metal-2) 80%, transparent);
-  box-shadow: 0 0 24px 1px rgba(255,255,255,0.35);
-  z-index: 3;
-}
-.hero-reflection {
-  position: absolute; bottom: 0; left: 50%; transform: translateX(-50%) scaleY(-1);
-  width: 320px; height: 320px;
-  opacity: 0.16;
-  mask-image: linear-gradient(to bottom, black, transparent 70%);
-  -webkit-mask-image: linear-gradient(to bottom, black, transparent 70%);
-  z-index: 1;
-  filter: blur(1px);
-}
-.hero-reflection img { width: 100%; height: 100%; object-fit: contain; }
+/* 3D coin badge — reusable component */
 .badge-3d-scene {
-  position: absolute; bottom: 92px; left: 50%;
-  width: 300px; height: 300px;
+  position: relative;
   transform-style: preserve-3d;
-  transform: translateX(-50%);
-  animation: badgeRotate 16s linear infinite;
-  z-index: 2;
 }
 .badge-3d-scene .face {
   position: absolute; inset: 0;
@@ -239,36 +241,25 @@ img { display: block; max-width: 100%; }
 .badge-3d-scene .face img { width: 100%; height: 100%; object-fit: contain; }
 .badge-3d-scene .face.back { transform: rotateY(180deg); }
 @keyframes badgeRotate {
-  from { transform: translateX(-50%) rotateY(0deg) rotateX(6deg); }
-  to { transform: translateX(-50%) rotateY(360deg) rotateX(6deg); }
+  from { transform: translate(-50%,-50%) rotateY(0deg) rotateX(4deg); }
+  to { transform: translate(-50%,-50%) rotateY(360deg) rotateX(4deg); }
 }
-.badge-ring-orbit {
-  position: absolute; bottom: 92px; left: 50%; transform: translate(-50%,50%);
-  border: 1px solid var(--line);
-  border-radius: 50%;
-  z-index: 2;
+.badge-3d-scene .rim-slice {
+  position: absolute; top: 6%; left: 50%;
+  width: 6px; height: 88%;
+  margin-left: -3px;
+  border-radius: 3px;
+  transform-origin: 50% 50%;
+  backface-visibility: hidden;
 }
-.orbit-1 { width: 420px; height: 420px; animation: orbitSpin 30s linear infinite; }
-.orbit-2 { width: 520px; height: 520px; border-color: #1a1a1d; animation: orbitSpin 46s linear infinite reverse; }
-@keyframes orbitSpin { from { transform: translate(-50%,50%) rotate(0deg); } to { transform: translate(-50%,50%) rotate(360deg); } }
+@keyframes orbitSpin { from { transform: translate(-50%,-50%) rotate(0deg); } to { transform: translate(-50%,-50%) rotate(360deg); } }
 
-.hero-card-tile {
-  position: absolute; width: 150px; border-radius: 16px; overflow: hidden;
-  box-shadow: 0 20px 50px rgba(0,0,0,0.5); border: 1px solid var(--line-strong);
-  z-index: 2;
-}
-.hero-card-tile img { width: 100%; height: 100%; object-fit: cover; }
-.tile-1 { top: 8%; left: 0%; transform: rotate(-9deg); animation: floatY 6s ease-in-out infinite 0.4s; }
-.tile-2 { bottom: 4%; right: 0%; transform: rotate(7deg); width: 170px; animation: floatY 6.5s ease-in-out infinite 0.9s; }
-@keyframes floatY { 0%,100% { transform: translateY(0) rotate(var(--rot,0deg)); } 50% { transform: translateY(-14px) rotate(var(--rot,0deg)); } }
-.tile-1 { --rot: -9deg; }
-.tile-2 { --rot: 7deg; }
 
-/* ---------- Path section — editorial split ---------- */
+/* ---------- Services — watermark showcase panels ---------- */
 .services-index {
   position: relative; z-index: 1;
-  max-width: 1100px; width: 100%; margin: 0 auto;
-  padding: 40px 6% 130px;
+  max-width: 1200px; width: 100%; margin: 0 auto;
+  padding: 60px 6% 140px;
 }
 .services-heading {
   display: flex; justify-content: space-between; align-items: flex-end;
@@ -277,32 +268,41 @@ img { display: block; max-width: 100%; }
 .services-heading h2 { font-family: var(--font-display); font-size: clamp(1.5rem, 2.6vw, 2rem); font-weight: 600; }
 .services-heading span { font-size: 0.78rem; color: var(--ink-faint); letter-spacing: 0.1em; }
 
-.service-row {
-  display: grid; grid-template-columns: 90px 1fr 1.1fr 44px; gap: 32px; align-items: center;
-  padding: 44px 0; border-bottom: 1px solid var(--line);
-  transition: padding-left 0.4s ease;
+.showcase-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2px; background: var(--line); border: 1px solid var(--line); border-radius: var(--radius-lg); overflow: hidden; }
+.showcase-panel {
+  position: relative; background: var(--surface); padding: 50px 40px; min-height: 420px;
+  display: flex; flex-direction: column; justify-content: flex-end;
+  overflow: hidden; transition: background 0.4s;
 }
-.service-row:hover { padding-left: 14px; }
-.service-num { font-family: var(--font-display); font-size: 0.85rem; color: var(--ink-faint); }
-.service-body h3 {
+.showcase-watermark {
+  position: absolute; top: -0.15em; right: 0.2em;
+  font-family: var(--font-display); font-weight: 700; font-size: 9rem;
+  color: transparent; -webkit-text-stroke: 1px var(--line-strong);
+  line-height: 1; user-select: none; z-index: 0; pointer-events: none;
+  transition: -webkit-text-stroke-color 0.4s;
+}
+.showcase-panel:hover .showcase-watermark { -webkit-text-stroke-color: var(--metal-3); }
+.showcase-visual {
+  position: relative; z-index: 1; width: 100%; height: 160px; border-radius: var(--radius-md);
+  overflow: hidden; margin-bottom: 30px; border: 1px solid var(--line);
+  display: flex; align-items: center; justify-content: center; background: var(--bg);
+}
+.showcase-visual img {
+  width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) brightness(0.6) contrast(1.1); transition: filter 0.5s ease;
+}
+.showcase-visual .mark-visual { width: 90px; height: 90px; object-fit: contain; filter: drop-shadow(0 10px 26px rgba(0,0,0,0.6)) grayscale(0.4); transition: filter 0.5s ease; }
+.showcase-panel:hover .showcase-visual img { filter: grayscale(0) brightness(1) contrast(1); }
+.showcase-panel:hover .showcase-visual .mark-visual { filter: drop-shadow(0 10px 26px rgba(0,0,0,0.6)) grayscale(0); }
+.showcase-panel h3 {
+  position: relative; z-index: 1;
   font-family: var(--font-display); font-weight: 600;
-  font-size: clamp(1.6rem, 3vw, 2.3rem); margin-bottom: 12px; letter-spacing: -0.01em;
+  font-size: clamp(1.5rem, 2.6vw, 2rem); margin-bottom: 12px; letter-spacing: -0.01em;
 }
-.service-body p { color: var(--ink-dim); font-size: 0.98rem; max-width: 420px; }
-.service-visual {
-  position: relative; height: 150px; border-radius: var(--radius-md); overflow: hidden;
-  border: 1px solid var(--line); background: var(--surface);
-  display: flex; align-items: center; justify-content: center;
-}
-.service-visual img { width: 100%; height: 100%; object-fit: cover; opacity: 0.9; }
-.service-visual .mark-visual { width: 84px; height: 84px; object-fit: contain; filter: drop-shadow(0 10px 26px rgba(0,0,0,0.5)); }
-.service-arrow {
-  justify-self: end; width: 44px; height: 44px; border-radius: 50%;
-  border: 1px solid var(--line-strong); display: flex; align-items: center; justify-content: center;
-  color: var(--ink); transition: background 0.3s, transform 0.3s;
-}
-.service-row:hover .service-arrow { background: var(--ink); color: #050505; transform: rotate(45deg); }
-.service-arrow svg { width: 16px; height: 16px; }
+.showcase-panel p { position: relative; z-index: 1; color: var(--ink-dim); font-size: 0.95rem; max-width: 380px; margin-bottom: 20px; }
+.showcase-cta { position: relative; z-index: 1; font-size: 0.85rem; font-weight: 600; color: var(--ink); display: inline-flex; align-items: center; gap: 6px; }
+.showcase-cta svg { width: 14px; height: 14px; transition: transform 0.3s; }
+.showcase-panel:hover .showcase-cta svg { transform: translateX(4px); }
 
 /* ---------- About ---------- */
 .about { padding: 110px 6%; background: var(--surface); }
@@ -474,12 +474,15 @@ img { display: block; max-width: 100%; }
 }
 @media (max-width: 860px) {
   .path-choice, .feature-grid, .admin-columns { grid-template-columns: 1fr; }
-  .service-row { grid-template-columns: 1fr; gap: 16px; text-align: left; }
-  .service-arrow { justify-self: start; }
   .process-list { grid-template-columns: 1fr 1fr; }
   .form-row { grid-template-columns: 1fr; }
   .chat-panel { width: 90vw; right: -14px; }
   .contact-inner { padding: 34px 24px; }
   .product-main-photo { width: 300px; }
-  .hero-stage { height: 320px; }
+  .hero-coin-stage { width: 300px; height: 300px; }
+  .hero-coin-stage .badge-3d-scene { width: 230px; height: 230px; }
+  .hero-coin-stage .orbit-1 { width: 330px; height: 330px; }
+  .hero-coin-stage .orbit-2 { width: 400px; height: 400px; }
+  .vertical-label { display: none; }
+  .showcase-grid { grid-template-columns: 1fr; }
 }
