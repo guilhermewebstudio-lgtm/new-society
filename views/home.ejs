@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body class="home-body">
+
+  <div class="intro" id="intro">
+    <div class="intro-scene">
+      <svg class="intro-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle class="intro-ring" cx="100" cy="100" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="4"/>
+        <path class="intro-n" d="M62 62 L62 138 M62 62 L120 130 M120 62 L120 130" fill="none" stroke="url(#metalGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
+        <defs>
+          <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#f2f3f5"/>
+            <stop offset="45%" stop-color="#9296a0"/>
+            <stop offset="100%" stop-color="#3a3d43"/>
+          </linearGradient>
+          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#55585f"/>
+          </linearGradient>
+        </defs>
+      </svg>
+      <p class="intro-label">NEW SOCIETY</p>
+    </div>
+  </div>
+
+  <%- include('partials/nav') %>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg">
+        <div class="hero-ring ring-a"></div>
+        <div class="hero-ring ring-b"></div>
+      </div>
+      <div class="hero-inner">
+        <p class="eyebrow">Estúdio digital · Lisboa</p>
+        <h1 class="hero-title">Construímos a presença<br>digital do teu negócio.</h1>
+        <p class="hero-sub">A New Society cria sites que vendem e cartões que trazem avaliações — duas ferramentas, um só objetivo: o teu negócio crescer online.</p>
+
+        <div class="path-choice">
+          <a href="/sites" class="path-card">
+            <div class="path-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M6 17h36"/><circle cx="11" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>
+            </div>
+            <h2>Sites</h2>
+            <p>Websites profissionais e à medida, prontos para converter visitantes em clientes.</p>
+            <span class="path-cta">Ver sites →</span>
+          </a>
+          <a href="/cartoes" class="path-card">
+            <div class="path-icon">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="12" width="40" height="24" rx="4"/><path d="M4 20h40"/><circle cx="34" cy="28" r="4"/></svg>
+            </div>
+            <h2>Cartões Google</h2>
+            <p>Cartões NFC/QR que recolhem avaliações Google num toque.</p>
+            <span class="path-cta">Ver cartões →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="about">
+      <div class="about-inner">
+        <span class="section-mark"></span>
+        <h2>Quem somos</h2>
+        <p>Somos a New Society: uma equipa focada em dar a pequenos e médios negócios ferramentas digitais que normalmente só as grandes marcas têm — design cuidado, tecnologia sólida, e resultados mensuráveis. Cada projeto é construído de raiz, sem templates genéricos.</p>
+        <div class="about-stats">
+          <div><strong>100%</strong><span>Projetos à medida</span></div>
+          <div><strong>2</strong><span>Serviços, um ecossistema</span></div>
+          <div><strong>PT/EN</strong><span>Suporte bilingue</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="contact" id="contacto">
+      <div class="contact-inner">
+        <span class="section-mark"></span>
+        <h2>Vamos falar do teu negócio</h2>
+        <form id="contactForm" class="contact-form">
+          <div class="form-row">
+            <input type="text" name="name" placeholder="Nome" required>
+            <input type="email" name="email" placeholder="Email" required>
+          </div>
+          <div class="form-row">
+            <input type="tel" name="phone" placeholder="Telefone (opcional)">
+            <select name="interest">
+              <option value="geral">Assunto geral</option>
+              <option value="sites">Sites</option>
+              <option value="cartoes">Cartões Google</option>
+            </select>
+          </div>
+          <textarea name="message" placeholder="Conta-nos sobre o teu negócio..." rows="4"></textarea>
+          <button type="submit">Enviar pedido</button>
+          <p class="form-status" id="formStatus"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <%- include('partials/footer') %>
+  <%- include('partials/chatbot') %>
+  <script src="/js/main.js"></script>
+</body>
+</html>

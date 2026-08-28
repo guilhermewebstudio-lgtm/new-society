@@ -1,0 +1,23 @@
+<div class="chat-widget" id="chatWidget">
+  <button class="chat-toggle" id="chatToggle" aria-label="Abrir chat">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5c-1.2 0-2.34-.26-3.36-.73L3 21l1.73-4.14A8.5 8.5 0 1 1 21 11.5Z"/></svg>
+  </button>
+  <div class="chat-panel" id="chatPanel">
+    <div class="chat-head">
+      <span class="nav-mark small">NS</span>
+      <div>
+        <p class="chat-title">New Society</p>
+        <p class="chat-sub">online · PT / EN</p>
+      </div>
+      <button class="chat-close" id="chatClose">&times;</button>
+    </div>
+    <div class="chat-messages" id="chatMessages"></div>
+    <form class="chat-input" id="chatForm">
+      <input type="text" id="chatInput" placeholder="Escreve a tua mensagem..." autocomplete="off">
+      <button type="submit" aria-label="Enviar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M22 2 11 13"/><path d="M22 2 15 22l-4-9-9-4 20-7Z"/></svg>
+      </button>
+    </form>
+  </div>
+</div>
+<script src="/js/chatbot.js"></script>

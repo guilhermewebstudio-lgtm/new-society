@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body class="auth-body">
+  <div class="auth-card">
+    <span class="nav-mark large">NS</span>
+    <h1>Entrar</h1>
+    <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+    <form method="POST" action="/gestao/login" class="auth-form">
+      <input type="email" name="email" placeholder="Email" required>
+      <input type="password" name="password" placeholder="Palavra-passe" required>
+      <button type="submit">Entrar</button>
+    </form>
+    <p class="auth-alt">Não tens conta? <a href="/gestao/registar">Criar conta</a></p>
+  </div>
+</body>
+</html>

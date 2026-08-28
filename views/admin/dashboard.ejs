@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="admin-body">
+  <header class="admin-nav">
+    <a href="/" class="nav-brand"><span class="nav-mark">NS</span><span class="nav-name">GESTÃO</span></a>
+    <a href="/gestao/sair" class="btn-ghost">Sair</a>
+  </header>
+
+  <main class="admin-main">
+    <h1>Painel de gestão</h1>
+    <p class="admin-sub">Total de pedidos: <strong><%= total %></strong></p>
+
+    <div class="admin-columns">
+      <div class="admin-col">
+        <h2>Sites (<%= sites.length %>)</h2>
+        <% sites.forEach(l => { %>
+          <div class="lead-card">
+            <p class="lead-name"><%= l.name %> <span class="lead-status"><%= l.status %></span></p>
+            <p class="lead-contact"><%= l.email %><% if (l.phone) { %> · <%= l.phone %><% } %></p>
+            <% if (l.message) { %><p class="lead-msg"><%= l.message %></p><% } %>
+            <form method="POST" action="/gestao/leads/<%= l.id %>/estado" class="lead-form">
+              <select name="status">
+                <option value="novo" <%= l.status==='novo'?'selected':'' %>>Novo</option>
+                <option value="em contacto" <%= l.status==='em contacto'?'selected':'' %>>Em contacto</option>
+                <option value="fechado" <%= l.status==='fechado'?'selected':'' %>>Fechado</option>
+              </select>
+              <button type="submit">Atualizar</button>
+            </form>
+          </div>
+        <% }) %>
+        <% if (!sites.length) { %><p class="empty">Sem pedidos ainda.</p><% } %>
+      </div>
+
+      <div class="admin-col">
+        <h2>Cartões (<%= cartoes.length %>)</h2>
+        <% cartoes.forEach(l => { %>
+          <div class="lead-card">
+            <p class="lead-name"><%= l.name %> <span class="lead-status"><%= l.status %></span></p>
+            <p class="lead-contact"><%= l.email %><% if (l.phone) { %> · <%= l.phone %><% } %></p>
+            <% if (l.message) { %><p class="lead-msg"><%= l.message %></p><% } %>
+            <form method="POST" action="/gestao/leads/<%= l.id %>/estado" class="lead-form">
+              <select name="status">
+                <option value="novo" <%= l.status==='novo'?'selected':'' %>>Novo</option>
+                <option value="em contacto" <%= l.status==='em contacto'?'selected':'' %>>Em contacto</option>
+                <option value="fechado" <%= l.status==='fechado'?'selected':'' %>>Fechado</option>
+              </select>
+              <button type="submit">Atualizar</button>
+            </form>
+          </div>
+        <% }) %>
+        <% if (!cartoes.length) { %><p class="empty">Sem pedidos ainda.</p><% } %>
+      </div>
+
+      <div class="admin-col">
+        <h2>Geral (<%= geral.length %>)</h2>
+        <% geral.forEach(l => { %>
+          <div class="lead-card">
+            <p class="lead-name"><%= l.name %> <span class="lead-status"><%= l.status %></span></p>
+            <p class="lead-contact"><%= l.email %><% if (l.phone) { %> · <%= l.phone %><% } %></p>
+            <% if (l.message) { %><p class="lead-msg"><%= l.message %></p><% } %>
+            <form method="POST" action="/gestao/leads/<%= l.id %>/estado" class="lead-form">
+              <select name="status">
+                <option value="novo" <%= l.status==='novo'?'selected':'' %>>Novo</option>
+                <option value="em contacto" <%= l.status==='em contacto'?'selected':'' %>>Em contacto</option>
+                <option value="fechado" <%= l.status==='fechado'?'selected':'' %>>Fechado</option>
+              </select>
+              <button type="submit">Atualizar</button>
+            </form>
+          </div>
+        <% }) %>
+        <% if (!geral.length) { %><p class="empty">Sem pedidos ainda.</p><% } %>
+      </div>
+    </div>
+  </main>
+</body>
+</html>
