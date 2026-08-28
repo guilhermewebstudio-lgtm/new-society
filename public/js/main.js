@@ -1,22 +1,29 @@
 // Remove intro from DOM flow after animation
 const intro = document.getElementById('intro');
 if (intro) {
-  setTimeout(() => intro.remove(), 3100);
+  setTimeout(() => intro.remove(), 3500);
 }
 
-// 3D tilt on path cards
-document.querySelectorAll('.path-card').forEach(card => {
-  card.addEventListener('mousemove', (e) => {
-    const rect = card.getBoundingClientRect();
-    const x = e.clientX - rect.left;
-    const y = e.clientY - rect.top;
-    const rotateX = ((y / rect.height) - 0.5) * -8;
-    const rotateY = ((x / rect.width) - 0.5) * 8;
-    card.style.transform = `perspective(700px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-4px)`;
+// Cursor spotlight
+const spotlight = document.getElementById('spotlight');
+if (spotlight && window.matchMedia('(pointer: fine)').matches) {
+  document.addEventListener('mousemove', (e) => {
+    spotlight.style.setProperty('--sx', e.clientX + 'px');
+    spotlight.style.setProperty('--sy', e.clientY + 'px');
   });
-  card.addEventListener('mouseleave', () => {
-    card.style.transform = 'perspective(700px) rotateX(0) rotateY(0) translateY(0)';
+} else if (spotlight) {
+  spotlight.style.display = 'none';
+}
+
+// Magnetic buttons
+document.querySelectorAll('.btn-primary, .contact-form button').forEach(btn => {
+  btn.addEventListener('mousemove', (e) => {
+    const rect = btn.getBoundingClientRect();
+    const x = e.clientX - rect.left - rect.width / 2;
+    const y = e.clientY - rect.top - rect.height / 2;
+    btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
   });
+  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
 });
 
 // Contact form

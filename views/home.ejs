@@ -7,36 +7,62 @@
 
   <div class="intro" id="intro">
     <div class="intro-scene">
-      <svg class="intro-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle class="intro-ring" cx="100" cy="100" r="92" fill="none" stroke="url(#ringGrad)" stroke-width="4"/>
-        <path class="intro-n" d="M62 62 L62 138 M62 62 L120 130 M120 62 L120 130" fill="none" stroke="url(#metalGrad)" stroke-width="10" stroke-linecap="round" stroke-linejoin="round"/>
-        <defs>
-          <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#f2f3f5"/>
-            <stop offset="45%" stop-color="#9296a0"/>
-            <stop offset="100%" stop-color="#3a3d43"/>
-          </linearGradient>
-          <linearGradient id="ringGrad" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#55585f"/>
-          </linearGradient>
-        </defs>
-      </svg>
+      <div class="intro-badge">
+        <div class="intro-glow"></div>
+        <svg class="intro-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+          <circle class="intro-ring-outer" cx="100" cy="100" r="92" fill="none" stroke="url(#ringGradA)" stroke-width="2.5"/>
+          <circle class="intro-ring-inner" cx="100" cy="100" r="78" fill="none" stroke="url(#ringGradB)" stroke-width="1"/>
+          <path class="intro-n" d="M64 64 L64 136 M64 64 L136 136 M136 64 L136 136" fill="none" stroke="url(#metalGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+          <defs>
+            <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="45%" stop-color="#9296a0"/>
+              <stop offset="100%" stop-color="#3a3d43"/>
+            </linearGradient>
+            <linearGradient id="ringGradA" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#3a3d43"/>
+            </linearGradient>
+            <linearGradient id="ringGradB" x1="1" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#ffffff"/>
+              <stop offset="100%" stop-color="#4a4d53"/>
+            </linearGradient>
+          </defs>
+        </svg>
+      </div>
       <p class="intro-label">NEW SOCIETY</p>
+      <p class="intro-sub">sites &amp; reputação digital</p>
     </div>
   </div>
+  <div class="spotlight" id="spotlight"></div>
 
   <%- include('partials/nav') %>
 
   <main>
     <section class="hero">
-      <div class="hero-bg">
-        <div class="hero-ring ring-a"></div>
-        <div class="hero-ring ring-b"></div>
-      </div>
+      <div class="hero-spotlight"></div>
+      <svg class="hero-badge-bg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#heroRingA)" stroke-width="1.5" opacity="0.6"/>
+        <circle cx="100" cy="100" r="70" fill="none" stroke="url(#heroRingB)" stroke-width="0.75" opacity="0.4"/>
+        <path d="M64 64 L64 136 M64 64 L136 136 M136 64 L136 136" fill="none" stroke="url(#heroMetal)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
+        <defs>
+          <linearGradient id="heroMetal" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#2b2d31"/>
+          </linearGradient>
+          <linearGradient id="heroRingA" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#2b2d31"/>
+          </linearGradient>
+          <linearGradient id="heroRingB" x1="1" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#ffffff"/>
+            <stop offset="100%" stop-color="#2b2d31"/>
+          </linearGradient>
+        </defs>
+      </svg>
       <div class="hero-inner">
         <p class="eyebrow">Estúdio digital · Lisboa</p>
-        <h1 class="hero-title">Construímos a presença<br>digital do teu negócio.</h1>
+        <h1 class="hero-title">Construímos a<br><span class="metal-text">presença digital</span><br>do teu negócio.</h1>
         <p class="hero-sub">A New Society cria sites que vendem e cartões que trazem avaliações — duas ferramentas, um só objetivo: o teu negócio crescer online.</p>
 
         <div class="path-choice">
@@ -62,13 +88,15 @@
 
     <section class="about">
       <div class="about-inner">
-        <span class="section-mark"></span>
-        <h2>Quem somos</h2>
-        <p>Somos a New Society: uma equipa focada em dar a pequenos e médios negócios ferramentas digitais que normalmente só as grandes marcas têm — design cuidado, tecnologia sólida, e resultados mensuráveis. Cada projeto é construído de raiz, sem templates genéricos.</p>
+        <div class="about-text">
+          <span class="section-mark">Quem somos</span>
+          <h2>Ferramentas digitais que normalmente só as grandes marcas têm.</h2>
+          <p style="margin-top: 28px;">A New Society é uma equipa focada em dar a pequenos e médios negócios um design cuidado, tecnologia sólida e resultados mensuráveis. Cada projeto é construído de raiz — sem templates genéricos, sem duas empresas com a mesma cara.</p>
+        </div>
         <div class="about-stats">
           <div><strong>100%</strong><span>Projetos à medida</span></div>
           <div><strong>2</strong><span>Serviços, um ecossistema</span></div>
-          <div><strong>PT/EN</strong><span>Suporte bilingue</span></div>
+          <div><strong>PT / EN</strong><span>Suporte bilingue</span></div>
         </div>
       </div>
     </section>
