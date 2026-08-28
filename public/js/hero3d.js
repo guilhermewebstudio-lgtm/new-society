@@ -59,13 +59,14 @@
   backDisc.position.z = -0.12;
   group.add(backDisc);
 
-  // Front face — the actual badge artwork
+  // Front face — the actual badge artwork (unlit so it always reads correctly,
+  // regardless of how the point lights fall — the artwork already has its own baked shading)
   const frontGeo = new THREE.CircleGeometry(2.6, 64);
-  const frontMat = new THREE.MeshStandardMaterial({
-    map: badgeTex, transparent: true, metalness: 0.55, roughness: 0.32,
-    emissive: 0x1a1a1c, emissiveIntensity: 0.12
+  const frontMat = new THREE.MeshBasicMaterial({
+    map: badgeTex, transparent: true
   });
   const frontDisc = new THREE.Mesh(frontGeo, frontMat);
+  frontDisc.position.z = 0.01;
   group.add(frontDisc);
 
   // Rim — thin metallic torus so the edge reads as a real object, not a flat card
