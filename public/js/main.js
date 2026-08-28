@@ -22,16 +22,45 @@ if (navBurger && mobileMenu) {
   });
 }
 
-// Magnetic buttons
-document.querySelectorAll('.btn-dark, .contact-form button').forEach(btn => {
-  btn.addEventListener('mousemove', (e) => {
-    const rect = btn.getBoundingClientRect();
-    const x = e.clientX - rect.left - rect.width / 2;
-    const y = e.clientY - rect.top - rect.height / 2;
-    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
+// Magnetic buttons (desktop pointer only — skip on touch devices)
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+if (canHover && !reduceMotion) {
+  document.querySelectorAll('.btn-dark, .btn-outline, .nav-cta, .contact-form button').forEach(btn => {
+    btn.addEventListener('mousemove', (e) => {
+      const rect = btn.getBoundingClientRect();
+      const x = e.clientX - rect.left - rect.width / 2;
+      const y = e.clientY - rect.top - rect.height / 2;
+      btn.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
+    });
+    btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
   });
-  btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
-});
+
+  // 3D tilt on service showcase panels
+  document.querySelectorAll('.showcase-panel, .feature, .lead-card').forEach(card => {
+    card.addEventListener('mousemove', (e) => {
+      const rect = card.getBoundingClientRect();
+      const px = (e.clientX - rect.left) / rect.width - 0.5;
+      const py = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `perspective(900px) rotateX(${(-py * 5).toFixed(2)}deg) rotateY(${(px * 6).toFixed(2)}deg) translateY(-2px)`;
+    });
+    card.addEventListener('mouseleave', () => { card.style.transform = ''; });
+  });
+
+  // Cursor spotlight — soft glow that follows the pointer
+  const spotlight = document.createElement('div');
+  spotlight.className = 'cursor-spotlight';
+  document.body.appendChild(spotlight);
+  let sx = 0, sy = 0, cx = 0, cy = 0;
+  window.addEventListener('mousemove', (e) => { sx = e.clientX; sy = e.clientY; }, { passive: true });
+  (function trackSpotlight() {
+    cx += (sx - cx) * 0.12;
+    cy += (sy - cy) * 0.12;
+    spotlight.style.transform = `translate(${cx}px, ${cy}px)`;
+    requestAnimationFrame(trackSpotlight);
+  })();
+}
 
 // Contact form
 const contactForm = document.getElementById('contactForm');

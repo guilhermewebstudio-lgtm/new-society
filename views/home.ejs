@@ -22,10 +22,11 @@
       <div class="hero-glow"></div>
       <div class="vertical-label">Estúdio digital · Lisboa</div>
 
-      <div class="hero-coin-stage">
+      <div class="hero-coin-stage" id="heroCoinStage">
         <div class="badge-ring-orbit orbit-1"></div>
         <div class="badge-ring-orbit orbit-2"></div>
-        <div class="badge-3d-scene">
+        <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+        <div class="badge-3d-scene" id="badgeFallback">
           <div class="face front"><img src="/img/badge.png" alt="New Society"></div>
           <div class="face back"><img src="/img/badge.png" alt="New Society"></div>
         </div>
@@ -118,6 +119,9 @@
 
   <%- include('partials/footer') %>
   <%- include('partials/chatbot') %>
-  <script src="/js/main.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/scroll.js" defer></script>
+  <script src="/js/hero3d.js" defer></script>
 </body>
 </html>
