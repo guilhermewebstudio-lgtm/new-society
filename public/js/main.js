@@ -1,27 +1,16 @@
 // Remove intro from DOM flow after animation
 const intro = document.getElementById('intro');
 if (intro) {
-  setTimeout(() => intro.remove(), 3500);
-}
-
-// Cursor spotlight
-const spotlight = document.getElementById('spotlight');
-if (spotlight && window.matchMedia('(pointer: fine)').matches) {
-  document.addEventListener('mousemove', (e) => {
-    spotlight.style.setProperty('--sx', e.clientX + 'px');
-    spotlight.style.setProperty('--sy', e.clientY + 'px');
-  });
-} else if (spotlight) {
-  spotlight.style.display = 'none';
+  setTimeout(() => intro.remove(), 3400);
 }
 
 // Magnetic buttons
-document.querySelectorAll('.btn-primary, .contact-form button').forEach(btn => {
+document.querySelectorAll('.btn-dark, .contact-form button').forEach(btn => {
   btn.addEventListener('mousemove', (e) => {
     const rect = btn.getBoundingClientRect();
     const x = e.clientX - rect.left - rect.width / 2;
     const y = e.clientY - rect.top - rect.height / 2;
-    btn.style.transform = `translate(${x * 0.18}px, ${y * 0.3}px)`;
+    btn.style.transform = `translate(${x * 0.15}px, ${y * 0.25}px)`;
   });
   btn.addEventListener('mouseleave', () => { btn.style.transform = ''; });
 });

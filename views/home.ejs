@@ -7,104 +7,74 @@
 
   <div class="intro" id="intro">
     <div class="intro-scene">
-      <div class="intro-badge">
-        <div class="intro-glow"></div>
-        <svg class="intro-logo" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-          <circle class="intro-ring-outer" cx="100" cy="100" r="92" fill="none" stroke="url(#ringGradA)" stroke-width="2.5"/>
-          <circle class="intro-ring-inner" cx="100" cy="100" r="78" fill="none" stroke="url(#ringGradB)" stroke-width="1"/>
-          <path class="intro-n" d="M64 64 L64 136 M64 64 L136 136 M136 64 L136 136" fill="none" stroke="url(#metalGrad)" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
-          <defs>
-            <linearGradient id="metalGrad" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="45%" stop-color="#9296a0"/>
-              <stop offset="100%" stop-color="#3a3d43"/>
-            </linearGradient>
-            <linearGradient id="ringGradA" x1="0" y1="0" x2="1" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#3a3d43"/>
-            </linearGradient>
-            <linearGradient id="ringGradB" x1="1" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#ffffff"/>
-              <stop offset="100%" stop-color="#4a4d53"/>
-            </linearGradient>
-          </defs>
-        </svg>
+      <div class="intro-badge-wrap">
+        <img src="/img/logo-mark.png" alt="New Society">
       </div>
       <p class="intro-label">NEW SOCIETY</p>
       <p class="intro-sub">sites &amp; reputação digital</p>
     </div>
   </div>
-  <div class="spotlight" id="spotlight"></div>
 
   <%- include('partials/nav') %>
 
   <main>
     <section class="hero">
-      <div class="hero-spotlight"></div>
-      <svg class="hero-badge-bg" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg">
-        <circle cx="100" cy="100" r="92" fill="none" stroke="url(#heroRingA)" stroke-width="1.5" opacity="0.6"/>
-        <circle cx="100" cy="100" r="70" fill="none" stroke="url(#heroRingB)" stroke-width="0.75" opacity="0.4"/>
-        <path d="M64 64 L64 136 M64 64 L136 136 M136 64 L136 136" fill="none" stroke="url(#heroMetal)" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" opacity="0.5"/>
-        <defs>
-          <linearGradient id="heroMetal" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#2b2d31"/>
-          </linearGradient>
-          <linearGradient id="heroRingA" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#2b2d31"/>
-          </linearGradient>
-          <linearGradient id="heroRingB" x1="1" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#ffffff"/>
-            <stop offset="100%" stop-color="#2b2d31"/>
-          </linearGradient>
-        </defs>
-      </svg>
-      <div class="hero-inner">
-        <p class="eyebrow">Estúdio digital · Lisboa</p>
-        <h1 class="hero-title">Construímos a<br><span class="metal-text">presença digital</span><br>do teu negócio.</h1>
-        <p class="hero-sub">A New Society cria sites que vendem e cartões que trazem avaliações — duas ferramentas, um só objetivo: o teu negócio crescer online.</p>
+      <div class="hero-glow"></div>
+      <div class="eyebrow-pill"><span class="dot"></span> Estúdio digital · Lisboa</div>
+      <h1 class="hero-title">A presença digital<br>do teu negócio,<br><span class="metal-text">feita como deve ser.</span></h1>
+      <p class="hero-sub">Sites que convertem e cartões que trazem avaliações — duas ferramentas, um só ecossistema, construídas de raiz para o teu negócio.</p>
 
-        <div class="path-choice">
-          <a href="/sites" class="path-card">
-            <div class="path-icon">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="6" y="10" width="36" height="28" rx="2"/><path d="M6 17h36"/><circle cx="11" cy="13.5" r="1"/><circle cx="15" cy="13.5" r="1"/></svg>
-            </div>
-            <h2>Sites</h2>
-            <p>Websites profissionais e à medida, prontos para converter visitantes em clientes.</p>
-            <span class="path-cta">Ver sites →</span>
-          </a>
-          <a href="/cartoes" class="path-card">
-            <div class="path-icon">
-              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="4" y="12" width="40" height="24" rx="4"/><path d="M4 20h40"/><circle cx="34" cy="28" r="4"/></svg>
-            </div>
-            <h2>Cartões Google</h2>
-            <p>Cartões NFC/QR que recolhem avaliações Google num toque.</p>
-            <span class="path-cta">Ver cartões →</span>
-          </a>
-        </div>
+      <div class="hero-actions">
+        <a href="/sites" class="btn-dark">Ver sites</a>
+        <a href="/cartoes" class="btn-outline">Ver cartões Google</a>
+      </div>
+
+      <div class="hero-stage">
+        <div class="hero-badge-3d"><img src="/img/logo-mark.png" alt="New Society"></div>
+        <div class="hero-card-tile tile-1"><img src="/img/card-photo.jpg" alt="Cartão de avaliações Google"></div>
+        <div class="hero-card-tile tile-2"><img src="/img/card-photo.jpg" alt="Cartão de avaliações Google"></div>
       </div>
     </section>
 
-    <section class="about">
+    <section class="path-choice" id="servicos">
+      <a href="/sites" class="path-card">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 9h18"/><circle cx="6.5" cy="7" r="0.5" fill="currentColor"/><circle cx="8.5" cy="7" r="0.5" fill="currentColor"/></svg>
+        </div>
+        <h2>Sites</h2>
+        <p>Websites profissionais e à medida, prontos para converter visitantes em clientes.</p>
+        <span class="path-cta">Ver sites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+      <a href="/cartoes" class="path-card">
+        <div class="path-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="3"/><path d="M2 11h20"/><circle cx="17" cy="15" r="1.6"/></svg>
+        </div>
+        <h2>Cartões Google</h2>
+        <p>Cartões NFC e QR que recolhem avaliações Google num único toque.</p>
+        <span class="path-cta">Ver cartões <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+      </a>
+    </section>
+
+    <section class="about" id="sobre">
       <div class="about-inner">
         <div class="about-text">
           <span class="section-mark">Quem somos</span>
           <h2>Ferramentas digitais que normalmente só as grandes marcas têm.</h2>
-          <p style="margin-top: 28px;">A New Society é uma equipa focada em dar a pequenos e médios negócios um design cuidado, tecnologia sólida e resultados mensuráveis. Cada projeto é construído de raiz — sem templates genéricos, sem duas empresas com a mesma cara.</p>
+          <p>A New Society é uma equipa focada em dar a pequenos e médios negócios um design cuidado, tecnologia sólida e resultados mensuráveis. Cada projeto é construído de raiz — sem templates genéricos.</p>
         </div>
         <div class="about-stats">
-          <div><strong>100%</strong><span>Projetos à medida</span></div>
-          <div><strong>2</strong><span>Serviços, um ecossistema</span></div>
-          <div><strong>PT / EN</strong><span>Suporte bilingue</span></div>
+          <div class="stat-card"><strong>100%</strong><span>Projetos à medida</span></div>
+          <div class="stat-card"><strong>2</strong><span>Serviços, um ecossistema</span></div>
+          <div class="stat-card"><strong>PT/EN</strong><span>Suporte bilingue</span></div>
+          <div class="stat-card"><strong>Lisboa</strong><span>Equipa local</span></div>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contacto">
       <div class="contact-inner">
-        <span class="section-mark"></span>
         <h2>Vamos falar do teu negócio</h2>
+        <p class="contact-lead">Conta-nos o que precisas e respondemos em breve com uma proposta.</p>
         <form id="contactForm" class="contact-form">
           <div class="form-row">
             <input type="text" name="name" placeholder="Nome" required>
