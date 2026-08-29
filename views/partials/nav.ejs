@@ -34,6 +34,14 @@
     <a href="/#contacto" class="nav-link">Contacto</a>
   </nav>
   <div class="nav-right">
+    <% if (typeof user !== 'undefined' && user) { %>
+      <a href="<%= user.is_admin ? '/gestao' : '/' %>" class="nav-account">
+        <span class="nav-account-avatar"><%= user.name.charAt(0).toUpperCase() %></span>
+        <span class="nav-account-name"><%= user.name.split(' ')[0] %></span>
+      </a>
+    <% } else { %>
+      <a href="/gestao/login" class="nav-login">Entrar</a>
+    <% } %>
     <a href="/#contacto" class="nav-cta">Pedir orçamento</a>
     <button class="nav-burger" id="navBurger" aria-label="Abrir menu">
       <span></span><span></span><span></span>
@@ -58,5 +66,16 @@
     <span>Contacto</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg>
   </a>
+  <% if (typeof user !== 'undefined' && user) { %>
+    <a href="<%= user.is_admin ? '/gestao' : '/' %>" class="mobile-link">
+      <span>A minha conta</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  <% } else { %>
+    <a href="/gestao/login" class="mobile-link">
+      <span>Entrar</span>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg>
+    </a>
+  <% } %>
   <a href="/#contacto" class="btn-dark mobile-cta">Pedir orçamento</a>
 </div>

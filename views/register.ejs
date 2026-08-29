@@ -4,17 +4,54 @@
 <%- include('partials/head') %>
 </head>
 <body class="auth-body">
-  <div class="auth-card">
-    <img src="/img/badge.png" alt="New Society" style="width:56px;height:56px;object-fit:contain;margin:0 auto 20px;filter:drop-shadow(0 8px 20px rgba(0,0,0,0.5));">
-    <h1>Criar conta</h1>
-    <% if (error) { %><p class="form-error"><%= error %></p><% } %>
-    <form method="POST" action="/gestao/registar" class="auth-form">
-      <input type="text" name="name" placeholder="Nome" required>
-      <input type="email" name="email" placeholder="Email" required>
-      <input type="password" name="password" placeholder="Palavra-passe" required minlength="6">
-      <button type="submit">Criar conta</button>
-    </form>
-    <p class="auth-alt">Já tens conta? <a href="/gestao/login">Entrar</a></p>
+  <div class="auth-split">
+    <div class="auth-brand">
+      <div class="auth-brand-glow"></div>
+      <div class="auth-brand-top">
+        <a href="/" class="nav-brand">
+          <img src="/img/badge.png" alt="New Society" class="nav-icon-img">
+          <span class="nav-wordmark">NEW SOCIETY</span>
+        </a>
+      </div>
+      <div class="auth-brand-mid">
+        <img src="/img/badge.png" alt="New Society" class="auth-brand-badge">
+      </div>
+      <div class="auth-brand-bottom">
+        <h2>Cria a tua conta e acompanha o teu projeto do início ao fim.</h2>
+        <p>Site ou cartão de avaliações — trata tudo a partir de um único lugar.</p>
+      </div>
+    </div>
+
+    <div class="auth-panel">
+      <div class="auth-panel-inner">
+        <a href="/" class="auth-back">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+          Voltar ao site
+        </a>
+        <span class="auth-eyebrow">Área de cliente</span>
+        <h1>Criar conta</h1>
+        <p class="auth-panel-lead">Demora menos de um minuto.</p>
+
+        <% if (error) { %><p class="form-error"><%= error %></p><% } %>
+
+        <form method="POST" action="/gestao/registar" class="auth-form">
+          <div class="auth-field">
+            <label for="name">Nome</label>
+            <input type="text" id="name" name="name" placeholder="O teu nome" required>
+          </div>
+          <div class="auth-field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="o-teu@email.com" required>
+          </div>
+          <div class="auth-field">
+            <label for="password">Palavra-passe</label>
+            <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+          </div>
+          <button type="submit">Criar conta</button>
+        </form>
+        <p class="auth-alt">Já tens conta? <a href="/gestao/login">Entrar</a></p>
+      </div>
+    </div>
   </div>
 </body>
 </html>
