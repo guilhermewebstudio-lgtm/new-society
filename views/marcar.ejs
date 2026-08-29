@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'marcar' %>
+<%- include('partials/nav') %>
+
+<main class="inner-page">
+  <section class="page-hero">
+    <div class="eyebrow-pill" style="margin-left:auto;margin-right:auto;"><span class="dot"></span> Vamos falar</div>
+    <h1>Marcar uma<br>reunião.</h1>
+    <p class="page-sub">Diz-nos quando te dá jeito e o que precisas — confirmamos por email ou telefone.</p>
+  </section>
+
+  <section class="booking-section">
+    <div class="booking-card">
+      <form id="bookingForm" class="contact-form">
+        <div class="form-row">
+          <input type="text" name="name" placeholder="Nome" required>
+          <input type="email" name="email" placeholder="Email" required>
+        </div>
+        <div class="form-row">
+          <input type="tel" name="phone" placeholder="Telefone (opcional)">
+          <select name="service">
+            <option value="geral">Assunto geral</option>
+            <option value="sites">Sites</option>
+            <option value="cartoes">Cartões Google</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <input type="date" name="preferred_date">
+          <input type="time" name="preferred_time">
+        </div>
+        <textarea name="notes" placeholder="O que gostavas de falar connosco?" rows="4"></textarea>
+        <button type="submit">Pedir reunião</button>
+        <p class="form-status" id="bookingStatus"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/chatbot') %>
+<script src="/js/main.js" defer></script>
+<script src="/js/scroll.js" defer></script>
+<script>
+  const bookingForm = document.getElementById('bookingForm');
+  if (bookingForm) {
+    bookingForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const status = document.getElementById('bookingStatus');
+      const data = Object.fromEntries(new FormData(bookingForm));
+      status.textContent = 'A enviar...';
+      try {
+        const res = await fetch('/marcacoes', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(data)
+        });
+        const json = await res.json();
+        if (json.ok) {
+          status.textContent = 'Pedido enviado! Entraremos em contacto para confirmar.';
+          bookingForm.reset();
+        } else {
+          status.textContent = 'Ocorreu um erro. Tenta novamente.';
+        }
+      } catch (err) {
+        status.textContent = 'Ocorreu um erro. Tenta novamente.';
+      }
+    });
+  }
+</script>
+</body>
+</html>

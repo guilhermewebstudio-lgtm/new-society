@@ -30,6 +30,9 @@
         </a>
       </div>
     </div>
+    <a href="/precos" class="nav-link <%= typeof active !== 'undefined' && active === 'precos' ? 'active' : '' %>"><%= t('footer_prices') %></a>
+    <a href="/trabalhos" class="nav-link <%= typeof active !== 'undefined' && active === 'trabalhos' ? 'active' : '' %>"><%= t('footer_work') %></a>
+    <a href="/marcar" class="nav-link <%= typeof active !== 'undefined' && active === 'marcar' ? 'active' : '' %>">Marcar reunião</a>
     <a href="/#sobre" class="nav-link"><%= t('nav_about') %></a>
     <a href="/#contacto" class="nav-link"><%= t('nav_contact') %></a>
   </nav>
@@ -91,6 +94,10 @@
   </a>
   <a href="/trabalhos" class="mobile-link">
     <span>Trabalhos</span>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg>
+  </a>
+  <a href="/marcar" class="mobile-link">
+    <span>Marcar reunião</span>
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M7 17 17 7M9 7h8v8"/></svg>
   </a>
   <a href="/#sobre" class="mobile-link">

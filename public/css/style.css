@@ -771,9 +771,22 @@ img { display: block; max-width: 100%; }
 /* ---------- Account page ---------- */
 .account-section { max-width: 760px; margin: 0 auto; padding: 30px 6% 60px; }
 
+/* ---------- Booking page ---------- */
+.booking-section { max-width: 640px; margin: 0 auto; padding: 20px 6% 100px; }
+.booking-card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-lg); padding: 44px; box-shadow: 0 20px 60px rgba(0,0,0,0.35); }
+
 
 /* ---------- Chatbot ---------- */
 .chat-widget { position: fixed; right: 28px; bottom: 28px; z-index: 200; }
+.chat-social-btn {
+  position: absolute; bottom: 70px; right: 0;
+  width: 46px; height: 46px; border-radius: 50%;
+  background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim);
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: 0 10px 26px rgba(0,0,0,0.4); transition: color 0.25s, border-color 0.25s, transform 0.25s;
+}
+.chat-social-btn svg { width: 21px; height: 21px; }
+.chat-social-btn:hover { color: var(--accent); border-color: var(--accent-dim); transform: translateY(-2px); }
 .chat-toggle {
   width: 58px; height: 58px; border-radius: 50%; border: none;
   background: linear-gradient(155deg, var(--metal-1), var(--metal-3)); color: #0a0a0a; display: flex; align-items: center; justify-content: center;
@@ -895,6 +908,7 @@ img { display: block; max-width: 100%; }
 
   .chat-widget { right: 16px; bottom: 16px; }
   .chat-toggle { width: 52px; height: 52px; }
+  .chat-social-btn { width: 42px; height: 42px; bottom: 60px; }
   .chat-panel { width: calc(100vw - 32px); right: -8px; bottom: 66px; max-height: 65vh; }
 }
 

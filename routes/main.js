@@ -29,6 +29,10 @@ router.get('/trabalhos', async (req, res) => {
   res.render('trabalhos', { title: 'Trabalhos realizados — New Society', items: items.rows });
 });
 
+router.get('/marcar', (req, res) => {
+  res.render('marcar', { title: 'Marcar reunião — New Society' });
+});
+
 router.get('/idioma', (req, res) => {
   const lang = req.query.lang === 'en' ? 'en' : 'pt';
   res.cookie('lang', lang, { maxAge: 1000 * 60 * 60 * 24 * 365, sameSite: 'lax' });
