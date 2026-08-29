@@ -480,6 +480,12 @@ img { display: block; max-width: 100%; }
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: 15px 16px; color: var(--ink); font-family: var(--font-body); font-size: 0.95rem;
   outline: none; transition: border-color 0.25s, background 0.25s;
+  color-scheme: dark;
+}
+.contact-form input[type="date"], .contact-form input[type="time"] { cursor: pointer; }
+.contact-form input[type="date"]::-webkit-calendar-picker-indicator,
+.contact-form input[type="time"]::-webkit-calendar-picker-indicator {
+  filter: invert(0.7); cursor: pointer;
 }
 .contact-form select { appearance: none; cursor: pointer; }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--accent-dim); background: var(--surface); }
@@ -779,14 +785,15 @@ img { display: block; max-width: 100%; }
 /* ---------- Chatbot ---------- */
 .chat-widget { position: fixed; right: 28px; bottom: 28px; z-index: 200; }
 .chat-social-btn {
-  position: absolute; bottom: 70px; right: 0;
-  width: 46px; height: 46px; border-radius: 50%;
-  background: var(--surface); border: 1px solid var(--line); color: var(--ink-dim);
+  position: absolute; bottom: 74px; right: 0;
+  width: 54px; height: 54px; border-radius: 50%;
+  background: linear-gradient(155deg, var(--metal-1), var(--metal-3));
+  border: 1px solid var(--line-strong); color: #0a0a0a;
   display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 10px 26px rgba(0,0,0,0.4); transition: color 0.25s, border-color 0.25s, transform 0.25s;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.45); transition: transform 0.25s, box-shadow 0.25s;
 }
-.chat-social-btn svg { width: 21px; height: 21px; }
-.chat-social-btn:hover { color: var(--accent); border-color: var(--accent-dim); transform: translateY(-2px); }
+.chat-social-btn svg { width: 26px; height: 26px; }
+.chat-social-btn:hover { transform: translateY(-2px) scale(1.05); box-shadow: 0 16px 36px rgba(0,0,0,0.55); }
 .chat-toggle {
   width: 58px; height: 58px; border-radius: 50%; border: none;
   background: linear-gradient(155deg, var(--metal-1), var(--metal-3)); color: #0a0a0a; display: flex; align-items: center; justify-content: center;
@@ -908,7 +915,7 @@ img { display: block; max-width: 100%; }
 
   .chat-widget { right: 16px; bottom: 16px; }
   .chat-toggle { width: 52px; height: 52px; }
-  .chat-social-btn { width: 42px; height: 42px; bottom: 60px; }
+  .chat-social-btn { width: 48px; height: 48px; bottom: 64px; }
   .chat-panel { width: calc(100vw - 32px); right: -8px; bottom: 66px; max-height: 65vh; }
 }
 

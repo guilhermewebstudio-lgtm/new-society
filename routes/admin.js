@@ -98,6 +98,15 @@ router.post('/trabalhos/novo', requireAdmin, async (req, res) => {
   res.redirect('/gestao/trabalhos');
 });
 
+router.post('/trabalhos/:id/editar', requireAdmin, async (req, res) => {
+  const { title, category, description, image_url, link_url, sort_order } = req.body;
+  await pool.query(
+    'UPDATE portfolio SET title=$1, category=$2, description=$3, image_url=$4, link_url=$5, sort_order=$6 WHERE id=$7',
+    [title, category || null, description || null, image_url || null, link_url || null, parseInt(sort_order, 10) || 0, req.params.id]
+  );
+  res.redirect('/gestao/trabalhos');
+});
+
 router.post('/trabalhos/:id/apagar', requireAdmin, async (req, res) => {
   await pool.query('DELETE FROM portfolio WHERE id = $1', [req.params.id]);
   res.redirect('/gestao/trabalhos');

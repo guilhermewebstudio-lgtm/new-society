@@ -34,9 +34,17 @@
         <div class="portfolio-admin-grid">
           <% items.forEach(p => { %>
             <div class="lead-card">
-              <p class="lead-name"><%= p.title %></p>
-              <p class="lead-contact"><%= p.category || 'Sem categoria' %></p>
-              <% if (p.description) { %><p class="lead-msg"><%= p.description %></p><% } %>
+              <form method="POST" action="/gestao/trabalhos/<%= p.id %>/editar" class="price-edit-form">
+                <input type="text" name="title" value="<%= p.title %>" placeholder="Título" required>
+                <input type="text" name="category" value="<%= p.category || '' %>" placeholder="Categoria">
+                <textarea name="description" rows="2" placeholder="Descrição"><%= p.description || '' %></textarea>
+                <input type="text" name="image_url" value="<%= p.image_url || '' %>" placeholder="URL da imagem">
+                <input type="text" name="link_url" value="<%= p.link_url || '' %>" placeholder="Link do projeto">
+                <input type="number" name="sort_order" value="<%= p.sort_order %>" placeholder="Ordem">
+                <div class="price-edit-actions">
+                  <button type="submit">Guardar</button>
+                </div>
+              </form>
               <form method="POST" action="/gestao/trabalhos/<%= p.id %>/apagar" onsubmit="return confirm('Apagar este trabalho?')">
                 <button type="submit" class="btn-danger-link">Apagar</button>
               </form>
