@@ -12,6 +12,9 @@ function getTransport() {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS
     },
+    // Render's network only has outbound IPv4 — without this, Node sometimes tries
+    // the SMTP host's IPv6 address first, gets ENETUNREACH, then hangs until timeout.
+    family: 4,
     // Without these, a network hiccup makes the request hang forever instead of failing
     connectionTimeout: 10000,
     greetingTimeout: 10000,
