@@ -52,12 +52,11 @@
   const badgeTex = texLoader.load('/img/badge.png');
   badgeTex.colorSpace = THREE.SRGBColorSpace || badgeTex.colorSpace;
 
-  // Back plate — gives the badge real thickness/depth as it turns
-  const backGeo = new THREE.CircleGeometry(2.55, 64);
-  const backMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0b, metalness: 0.5, roughness: 0.6 });
-  const backDisc = new THREE.Mesh(backGeo, backMat);
-  backDisc.position.z = -0.12;
-  group.add(backDisc);
+  // Core plate — thin dark disc between the two faces, for real thickness
+  const coreGeo = new THREE.CircleGeometry(2.5, 64);
+  const coreMat = new THREE.MeshStandardMaterial({ color: 0x0a0a0b, metalness: 0.5, roughness: 0.6 });
+  const coreDisc = new THREE.Mesh(coreGeo, coreMat);
+  group.add(coreDisc);
 
   // Front face — the actual badge artwork (unlit so it always reads correctly,
   // regardless of how the point lights fall — the artwork already has its own baked shading)
@@ -66,8 +65,24 @@
     map: badgeTex, transparent: true
   });
   const frontDisc = new THREE.Mesh(frontGeo, frontMat);
-  frontDisc.position.z = 0.01;
+  frontDisc.position.z = 0.02;
   group.add(frontDisc);
+
+  // Back face — same badge artwork, facing the opposite way. Rotating the mesh
+  // 180° makes it face backward, and flipping its texture horizontally cancels
+  // out the mirroring that rotation would otherwise cause — so it reads correctly,
+  // not backwards, when the coin turns around.
+  const backTex = texLoader.load('/img/badge.png');
+  backTex.wrapS = THREE.RepeatWrapping;
+  backTex.repeat.x = -1;
+  backTex.offset.x = 1;
+  const backFaceMat = new THREE.MeshBasicMaterial({
+    map: backTex, transparent: true
+  });
+  const backFaceDisc = new THREE.Mesh(frontGeo.clone(), backFaceMat);
+  backFaceDisc.rotation.y = Math.PI;
+  backFaceDisc.position.z = -0.02;
+  group.add(backFaceDisc);
 
   // Rim — thin metallic torus so the edge reads as a real object, not a flat card
   const rimGeo = new THREE.TorusGeometry(2.57, 0.045, 16, 100);
