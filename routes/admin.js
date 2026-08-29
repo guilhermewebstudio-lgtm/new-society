@@ -1,36 +1,8 @@
 const express = require('express');
 const router = express.Router();
-const net = require('net');
 const { pool } = require('../db');
 const { requireAdmin } = require('../middleware/auth');
 const { sendMail } = require('../email');
-
-// Temporary diagnostic route — tests raw TCP reachability to common SMTP ports
-// from inside Render's network, without needing shell access.
-router.get('/email-test', requireAdmin, async (req, res) => {
-  function testPort(host, port) {
-    return new Promise(resolve => {
-      const start = Date.now();
-      const socket = net.connect(port, host);
-      const finish = (result) => {
-        socket.destroy();
-        resolve({ host, port, ms: Date.now() - start, ...result });
-      };
-      socket.setTimeout(8000);
-      socket.on('connect', () => finish({ ok: true }));
-      socket.on('timeout', () => finish({ ok: false, error: 'timeout' }));
-      socket.on('error', (e) => finish({ ok: false, error: e.message }));
-    });
-  }
-
-  const results = await Promise.all([
-    testPort('smtp.gmail.com', 587),
-    testPort('smtp.gmail.com', 465),
-    testPort('api.resend.com', 443)
-  ]);
-
-  res.send(`<pre style="background:#111;color:#0f0;padding:20px;font-size:14px;">${JSON.stringify(results, null, 2)}</pre>`);
-});
 
 router.get('/', requireAdmin, async (req, res) => {
   const leads = await pool.query('SELECT * FROM leads ORDER BY created_at DESC');

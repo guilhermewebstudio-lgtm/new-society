@@ -16,7 +16,8 @@ async function sendViaResend({ to, subject, html }) {
       from: process.env.EMAIL_FROM || 'New Society <onboarding@resend.dev>',
       to,
       subject,
-      html
+      html,
+      reply_to: process.env.REPLY_TO_EMAIL || 'suporte.newsociety@gmail.com'
     })
   });
 
