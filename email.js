@@ -1,5 +1,32 @@
 const nodemailer = require('nodemailer');
 
+// Sends over HTTPS (port 443) instead of raw SMTP. Render's free tier blocks
+// outbound SMTP entirely (confirmed: even IPv4 SMTP times out) — HTTPS always works.
+async function sendViaResend({ to, subject, html }) {
+  const apiKey = process.env.RESEND_API_KEY;
+  if (!apiKey) return null; // not configured, caller falls back
+
+  const res = await fetch('https://api.resend.com/emails', {
+    method: 'POST',
+    headers: {
+      'Authorization': `Bearer ${apiKey}`,
+      'Content-Type': 'application/json'
+    },
+    body: JSON.stringify({
+      from: process.env.EMAIL_FROM || 'New Society <onboarding@resend.dev>',
+      to,
+      subject,
+      html
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Resend ${res.status}: ${errText}`);
+  }
+  return { sent: true };
+}
+
 function getTransport() {
   if (!process.env.SMTP_HOST || !process.env.SMTP_USER || !process.env.SMTP_PASS) {
     return null;
@@ -12,10 +39,7 @@ function getTransport() {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS
     },
-    // Render's network only has outbound IPv4 — without this, Node sometimes tries
-    // the SMTP host's IPv6 address first, gets ENETUNREACH, then hangs until timeout.
     family: 4,
-    // Without these, a network hiccup makes the request hang forever instead of failing
     connectionTimeout: 10000,
     greetingTimeout: 10000,
     socketTimeout: 15000
@@ -51,12 +75,23 @@ function wrapTemplate({ title, bodyHtml, ctaText, ctaUrl }) {
 }
 
 async function sendMail({ to, subject, title, bodyHtml, ctaText, ctaUrl }) {
+  const html = wrapTemplate({ title: title || subject, bodyHtml, ctaText, ctaUrl });
+
+  // Prefer the HTTPS-based provider — it's the one that actually works on this host.
+  try {
+    const viaResend = await sendViaResend({ to, subject, html });
+    if (viaResend) return viaResend;
+  } catch (err) {
+    console.error('Falha ao enviar email via Resend:', err.message);
+    return { sent: false, reason: 'send_failed', error: err.message };
+  }
+
+  // Fallback to SMTP (useful outside Render, e.g. running locally)
   const transport = getTransport();
   if (!transport) {
-    console.warn('SMTP não configurado — email não enviado (definir SMTP_HOST, SMTP_USER, SMTP_PASS nas variáveis de ambiente).');
-    return { sent: false, reason: 'smtp_not_configured' };
+    console.warn('Nenhum serviço de email configurado — definir RESEND_API_KEY (recomendado) ou SMTP_HOST/SMTP_USER/SMTP_PASS.');
+    return { sent: false, reason: 'not_configured' };
   }
-  const html = wrapTemplate({ title: title || subject, bodyHtml, ctaText, ctaUrl });
   try {
     await transport.sendMail({
       from: process.env.EMAIL_FROM || `"New Society" <${process.env.SMTP_USER}>`,
@@ -66,7 +101,7 @@ async function sendMail({ to, subject, title, bodyHtml, ctaText, ctaUrl }) {
     });
     return { sent: true };
   } catch (err) {
-    console.error('Falha ao enviar email:', err.message);
+    console.error('Falha ao enviar email via SMTP:', err.message);
     return { sent: false, reason: 'send_failed', error: err.message };
   }
 }
