@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main class="inner-page">
+  <section class="page-hero" style="text-align:left;margin:0;max-width:100%;padding:60px 0 30px;">
+    <div class="eyebrow-pill"><span class="dot"></span> Área de cliente</div>
+    <h1>As minhas marcações</h1>
+    <p class="page-sub">Aqui vês o estado das reuniões que pediste.</p>
+  </section>
+
+  <section class="account-section">
+    <div class="admin-list">
+      <% bookings.forEach(b => { %>
+        <div class="lead-card">
+          <p class="lead-name"><%= b.service %> <span class="lead-status"><%= b.status %></span></p>
+          <% if (b.preferred_date) { %><p class="lead-contact">Data pedida: <%= new Date(b.preferred_date).toLocaleDateString('pt-PT') %><% if (b.preferred_time) { %> às <%= b.preferred_time %><% } %></p><% } %>
+          <% if (b.notes) { %><p class="lead-msg"><%= b.notes %></p><% } %>
+        </div>
+      <% }) %>
+      <% if (!bookings.length) { %><p class="empty">Ainda não tens marcações. <a href="/marcar" style="color:var(--accent)">Marcar reunião →</a></p><% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/chatbot') %>
+<script src="/js/main.js" defer></script>
+<script src="/js/scroll.js" defer></script>
+</body>
+</html>

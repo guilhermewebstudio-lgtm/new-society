@@ -476,18 +476,25 @@ img { display: block; max-width: 100%; }
 .contact-lead { color: var(--ink-dim); margin-bottom: 40px; }
 .contact-form { display: flex; flex-direction: column; gap: 18px; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+.form-row input, .form-row select { min-width: 0; width: 100%; box-sizing: border-box; }
 .contact-form input, .contact-form select, .contact-form textarea {
   background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius-sm);
   padding: 15px 16px; color: var(--ink); font-family: var(--font-body); font-size: 0.95rem;
   outline: none; transition: border-color 0.25s, background 0.25s;
-  color-scheme: dark;
+  color-scheme: dark; width: 100%; box-sizing: border-box; font-weight: 400;
 }
 .contact-form input[type="date"], .contact-form input[type="time"] { cursor: pointer; }
 .contact-form input[type="date"]::-webkit-calendar-picker-indicator,
 .contact-form input[type="time"]::-webkit-calendar-picker-indicator {
   filter: invert(0.7); cursor: pointer;
 }
-.contact-form select { appearance: none; cursor: pointer; }
+.contact-form select {
+  -webkit-appearance: none; -moz-appearance: none; appearance: none;
+  cursor: pointer; padding-right: 40px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%239c9a9f' stroke-width='2'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 14px;
+}
+.contact-form select option { background: var(--surface); color: var(--ink); }
 .contact-form input:focus, .contact-form select:focus, .contact-form textarea:focus { border-color: var(--accent-dim); background: var(--surface); }
 .contact-form input::placeholder, .contact-form textarea::placeholder { color: var(--ink-faint); }
 .contact-form button {
@@ -649,13 +656,18 @@ img { display: block; max-width: 100%; }
 .form-success { color: #7ec98f; font-size: 0.85rem; margin-bottom: 18px; background: rgba(126,201,143,0.1); border: 1px solid rgba(126,201,143,0.25); border-radius: var(--radius-sm); padding: 12px 14px; line-height: 1.5; }
 .password-field { position: relative; display: flex; }
 .password-field input { flex: 1; padding-right: 46px !important; }
+.auth-form .password-toggle,
 .password-toggle {
   position: absolute; right: 4px; top: 50%; transform: translateY(-50%);
-  width: 34px; height: 34px; background: none; border: none; color: var(--ink-faint);
+  width: 34px; height: 34px; background: none !important; border: none !important; color: var(--ink-faint);
   display: flex; align-items: center; justify-content: center; transition: color 0.2s;
+  padding: 0 !important; border-radius: 50% !important; margin: 0 !important; font-weight: 400 !important;
+  box-shadow: none !important;
 }
-.password-toggle:hover { color: var(--ink); }
+.auth-form .password-toggle:hover,
+.password-toggle:hover { color: var(--ink); transform: translateY(-50%); box-shadow: none !important; }
 .password-toggle svg { width: 18px; height: 18px; }
+.auth-form .password-toggle.showing,
 .password-toggle.showing { color: var(--accent); }
 .auth-forgot { display: inline-block; margin-top: 6px; font-size: 0.8rem; color: var(--ink-faint); transition: color 0.2s; }
 .auth-forgot:hover { color: var(--accent); }

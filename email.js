@@ -11,7 +11,11 @@ function getTransport() {
     auth: {
       user: process.env.SMTP_USER,
       pass: process.env.SMTP_PASS
-    }
+    },
+    // Without these, a network hiccup makes the request hang forever instead of failing
+    connectionTimeout: 10000,
+    greetingTimeout: 10000,
+    socketTimeout: 15000
   });
 }
 
@@ -50,13 +54,18 @@ async function sendMail({ to, subject, title, bodyHtml, ctaText, ctaUrl }) {
     return { sent: false, reason: 'smtp_not_configured' };
   }
   const html = wrapTemplate({ title: title || subject, bodyHtml, ctaText, ctaUrl });
-  await transport.sendMail({
-    from: process.env.EMAIL_FROM || `"New Society" <${process.env.SMTP_USER}>`,
-    to,
-    subject,
-    html
-  });
-  return { sent: true };
+  try {
+    await transport.sendMail({
+      from: process.env.EMAIL_FROM || `"New Society" <${process.env.SMTP_USER}>`,
+      to,
+      subject,
+      html
+    });
+    return { sent: true };
+  } catch (err) {
+    console.error('Falha ao enviar email:', err.message);
+    return { sent: false, reason: 'send_failed', error: err.message };
+  }
 }
 
 module.exports = { sendMail, wrapTemplate };

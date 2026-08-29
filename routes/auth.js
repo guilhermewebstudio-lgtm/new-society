@@ -81,7 +81,7 @@ router.post('/gestao/esqueci-password', async (req, res) => {
         [user.id, token, expiresAt]
       );
       const resetUrl = `${process.env.SITE_URL || 'https://new-society.onrender.com'}/gestao/reset/${token}`;
-      await sendMail({
+      const mailResult = await sendMail({
         to: user.email,
         subject: 'Repor a tua palavra-passe — New Society',
         title: 'Repor palavra-passe',
@@ -89,6 +89,9 @@ router.post('/gestao/esqueci-password', async (req, res) => {
         ctaText: 'Repor palavra-passe',
         ctaUrl: resetUrl
       });
+      if (!mailResult.sent) {
+        console.error('Reset password email não enviado:', mailResult.reason, mailResult.error || '');
+      }
     }
     // Always show the same confirmation, whether or not the email exists (avoids leaking which emails are registered)
     res.render('forgot-password', { title: 'Recuperar password — New Society', error: null, sent: true });

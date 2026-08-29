@@ -132,7 +132,7 @@ router.post('/email', requireAdmin, async (req, res) => {
 
     const usersResult = await pool.query('SELECT email, name FROM users');
     let sentCount = 0;
-    let smtpConfigured = true;
+    let failReason = null;
     for (const u of usersResult.rows) {
       const result = await sendMail({
         to: u.email,
@@ -140,19 +140,23 @@ router.post('/email', requireAdmin, async (req, res) => {
         title: subject,
         bodyHtml: body
       });
-      if (!result.sent) { smtpConfigured = false; break; }
+      if (!result.sent) { failReason = result; break; }
       sentCount++;
     }
 
     const settings = await pool.query('SELECT * FROM email_settings WHERE id = 1');
+    let message = null;
+    if (failReason) {
+      message = failReason.reason === 'smtp_not_configured'
+        ? 'O envio de email ainda não está configurado (faltam as variáveis SMTP no servidor). O texto ficou guardado.'
+        : `Não foi possível enviar (${failReason.error || 'erro desconhecido'}). Verifica as credenciais SMTP no Render. O texto ficou guardado.`;
+    }
     res.render('admin/email', {
       title: 'Enviar email — Gestão New Society',
       activeTab: 'email',
       settings: settings.rows[0],
       usersTotal: usersResult.rows.length,
-      sentInfo: smtpConfigured
-        ? { ok: true, count: sentCount }
-        : { ok: false, message: 'O envio de email ainda não está configurado (faltam as variáveis SMTP no servidor). O texto ficou guardado.' }
+      sentInfo: failReason ? { ok: false, message } : { ok: true, count: sentCount }
     });
   } catch (err) {
     console.error(err);
