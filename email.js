@@ -2,6 +2,33 @@ const nodemailer = require('nodemailer');
 
 // Sends over HTTPS (port 443) instead of raw SMTP. Render's free tier blocks
 // outbound SMTP entirely (confirmed: even IPv4 SMTP times out) — HTTPS always works.
+async function sendViaBrevo({ to, subject, html }) {
+  const apiKey = process.env.BREVO_API_KEY;
+  if (!apiKey) return null; // not configured, caller falls back
+
+  const res = await fetch('https://api.brevo.com/v3/smtp/email', {
+    method: 'POST',
+    headers: {
+      'api-key': apiKey,
+      'Content-Type': 'application/json',
+      'Accept': 'application/json'
+    },
+    body: JSON.stringify({
+      sender: { name: 'New Society', email: process.env.SENDER_EMAIL || 'suporte.newsociety@gmail.com' },
+      to: [{ email: to }],
+      subject,
+      htmlContent: html,
+      replyTo: { email: process.env.REPLY_TO_EMAIL || 'suporte.newsociety@gmail.com' }
+    })
+  });
+
+  if (!res.ok) {
+    const errText = await res.text().catch(() => '');
+    throw new Error(`Brevo ${res.status}: ${errText}`);
+  }
+  return { sent: true };
+}
+
 async function sendViaResend({ to, subject, html }) {
   const apiKey = process.env.RESEND_API_KEY;
   if (!apiKey) return null; // not configured, caller falls back
@@ -78,7 +105,16 @@ function wrapTemplate({ title, bodyHtml, ctaText, ctaUrl }) {
 async function sendMail({ to, subject, title, bodyHtml, ctaText, ctaUrl }) {
   const html = wrapTemplate({ title: title || subject, bodyHtml, ctaText, ctaUrl });
 
-  // Prefer the HTTPS-based provider — it's the one that actually works on this host.
+  // Prefer Brevo — sender is verified there, so it can send to anyone, not just the account owner.
+  try {
+    const viaBrevo = await sendViaBrevo({ to, subject, html });
+    if (viaBrevo) return viaBrevo;
+  } catch (err) {
+    console.error('Falha ao enviar email via Brevo:', err.message);
+    return { sent: false, reason: 'send_failed', error: err.message };
+  }
+
+  // Next, try Resend (sandbox domain only sends to the account owner's own email)
   try {
     const viaResend = await sendViaResend({ to, subject, html });
     if (viaResend) return viaResend;
