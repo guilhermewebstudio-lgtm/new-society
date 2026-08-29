@@ -1,7 +1,7 @@
 // Remove intro from DOM flow after animation
 const intro = document.getElementById('intro');
 if (intro) {
-  setTimeout(() => intro.remove(), 3400);
+  setTimeout(() => intro.remove(), 4500);
 }
 
 // Mobile nav menu

@@ -24,7 +24,7 @@
   const hero = document.querySelector('.hero');
   if (hero) {
     const hasIntro = !!document.getElementById('intro');
-    const delay = hasIntro ? 2.9 : 0.15;
+    const delay = hasIntro ? 3.5 : 0.15;
     gsap.timeline({ delay: delay, defaults: { ease: 'power3.out' } })
       .from('.vertical-label', { opacity: 0, x: -18, duration: 0.6 })
       .from('.hero-coin-stage', { opacity: 0, scale: 0.86, duration: 0.9 }, '<0.05')
