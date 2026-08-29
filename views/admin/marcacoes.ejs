@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="admin-body">
+  <header class="admin-nav">
+    <a href="/" class="nav-brand"><img src="/img/badge.png" alt="New Society" class="nav-icon-img"><span class="nav-wordmark">GESTÃO</span></a>
+    <a href="/gestao/sair" class="btn-ghost">Sair</a>
+  </header>
+
+  <main class="admin-main">
+    <h1>Marcações</h1>
+    <p class="admin-sub">Total: <strong><%= bookings.length %></strong></p>
+
+    <%- include('partials/tabs') %>
+
+    <div class="admin-list">
+      <% bookings.forEach(b => { %>
+        <div class="lead-card wide-card">
+          <div class="wide-card-main">
+            <p class="lead-name"><%= b.name %> <span class="lead-status"><%= b.status %></span></p>
+            <p class="lead-contact"><%= b.email %><% if (b.phone) { %> · <%= b.phone %><% } %></p>
+            <p class="lead-contact">Serviço: <%= b.service %><% if (b.preferred_date) { %> · Data pedida: <%= new Date(b.preferred_date).toLocaleDateString('pt-PT') %><% } %><% if (b.preferred_time) { %> às <%= b.preferred_time %><% } %></p>
+            <% if (b.notes) { %><p class="lead-msg"><%= b.notes %></p><% } %>
+          </div>
+          <form method="POST" action="/gestao/marcacoes/<%= b.id %>/estado" class="lead-form">
+            <select name="status">
+              <option value="pendente" <%= b.status==='pendente'?'selected':'' %>>Pendente</option>
+              <option value="confirmada" <%= b.status==='confirmada'?'selected':'' %>>Confirmada</option>
+              <option value="concluida" <%= b.status==='concluida'?'selected':'' %>>Concluída</option>
+              <option value="cancelada" <%= b.status==='cancelada'?'selected':'' %>>Cancelada</option>
+            </select>
+            <button type="submit">Atualizar</button>
+          </form>
+        </div>
+      <% }) %>
+      <% if (!bookings.length) { %><p class="empty">Sem marcações ainda.</p><% } %>
+    </div>
+  </main>
+</body>
+</html>

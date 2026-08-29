@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'precos' %>
+<%- include('partials/nav') %>
+
+<main class="inner-page">
+  <section class="page-hero">
+    <div class="eyebrow-pill" style="margin-left:auto;margin-right:auto;"><span class="dot"></span> Preços &amp; horários</div>
+    <h1>Sem surpresas,<br>tudo à vista.</h1>
+    <p class="page-sub">Preços claros para sites e cartões Google. Se precisares de algo à medida, fala connosco.</p>
+  </section>
+
+  <section class="pricing-section">
+    <div class="pricing-group">
+      <h2>Sites</h2>
+      <div class="pricing-grid">
+        <% prices.filter(p => p.service === 'sites').forEach(p => { %>
+          <div class="price-card">
+            <h3><%= p.name %></h3>
+            <p class="price-amount"><%= p.price %></p>
+            <p class="price-desc"><%= p.description %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+
+    <div class="pricing-group">
+      <h2>Cartões Google</h2>
+      <div class="pricing-grid">
+        <% prices.filter(p => p.service === 'cartoes').forEach(p => { %>
+          <div class="price-card">
+            <h3><%= p.name %></h3>
+            <p class="price-amount"><%= p.price %></p>
+            <p class="price-desc"><%= p.description %></p>
+          </div>
+        <% }) %>
+      </div>
+    </div>
+  </section>
+
+  <section class="hours-section">
+    <span class="section-mark" style="justify-content:center;">Horário</span>
+    <h2>Quando estamos disponíveis</h2>
+    <div class="hours-display">
+      <% hours.forEach(h => { %>
+        <div class="hours-display-row">
+          <span><%= h.day_label %></span>
+          <span><%= h.closed ? 'Fechado' : (h.open_time + ' – ' + h.close_time) %></span>
+        </div>
+      <% }) %>
+    </div>
+  </section>
+
+  <section class="cta-band">
+    <h2>Pronto para começar?</h2>
+    <a href="/#contacto" class="btn-dark">Pedir orçamento</a>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/chatbot') %>
+<script src="/js/main.js" defer></script>
+<script src="/js/scroll.js" defer></script>
+</body>
+</html>

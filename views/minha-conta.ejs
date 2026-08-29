@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<%- include('partials/nav') %>
+
+<main class="inner-page">
+  <section class="page-hero" style="text-align:left;margin:0;max-width:100%;padding:60px 0 30px;">
+    <div class="eyebrow-pill"><span class="dot"></span> Área de cliente</div>
+    <h1>Olá, <%= user.name.split(' ')[0] %>.</h1>
+    <p class="page-sub">Aqui vês o estado dos teus pedidos e marcações.</p>
+  </section>
+
+  <section class="account-section" id="encomendas">
+    <span class="section-mark">As minhas encomendas</span>
+    <div class="admin-list">
+      <% orders.forEach(o => { %>
+        <div class="lead-card">
+          <p class="lead-name"><%= o.interest === 'sites' ? 'Site' : (o.interest === 'cartoes' ? 'Cartão Google' : 'Pedido geral') %> <span class="lead-status"><%= o.status %></span></p>
+          <% if (o.message) { %><p class="lead-msg"><%= o.message %></p><% } %>
+          <p class="lead-contact">Pedido em <%= new Date(o.created_at).toLocaleDateString('pt-PT') %></p>
+        </div>
+      <% }) %>
+      <% if (!orders.length) { %><p class="empty">Ainda não tens encomendas. <a href="/#contacto" style="color:var(--accent)">Pedir orçamento →</a></p><% } %>
+    </div>
+  </section>
+
+  <section class="account-section" id="marcacoes">
+    <span class="section-mark">As minhas marcações</span>
+    <div class="admin-list">
+      <% bookings.forEach(b => { %>
+        <div class="lead-card">
+          <p class="lead-name"><%= b.service %> <span class="lead-status"><%= b.status %></span></p>
+          <% if (b.preferred_date) { %><p class="lead-contact">Data pedida: <%= new Date(b.preferred_date).toLocaleDateString('pt-PT') %><% if (b.preferred_time) { %> às <%= b.preferred_time %><% } %></p><% } %>
+          <% if (b.notes) { %><p class="lead-msg"><%= b.notes %></p><% } %>
+        </div>
+      <% }) %>
+      <% if (!bookings.length) { %><p class="empty">Ainda não tens marcações.</p><% } %>
+    </div>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/chatbot') %>
+<script src="/js/main.js" defer></script>
+<script src="/js/scroll.js" defer></script>
+</body>
+</html>

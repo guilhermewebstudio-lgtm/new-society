@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="admin-body">
+  <header class="admin-nav">
+    <a href="/" class="nav-brand"><img src="/img/badge.png" alt="New Society" class="nav-icon-img"><span class="nav-wordmark">GESTÃO</span></a>
+    <a href="/gestao/sair" class="btn-ghost">Sair</a>
+  </header>
+
+  <main class="admin-main">
+    <h1>Trabalhos realizados</h1>
+    <p class="admin-sub">Aparecem na página pública "/trabalhos".</p>
+
+    <%- include('partials/tabs') %>
+
+    <div class="admin-columns">
+      <div class="admin-col" style="grid-column: 1 / -1;">
+        <h2>Adicionar trabalho</h2>
+        <form method="POST" action="/gestao/trabalhos/novo" class="price-edit-form portfolio-form">
+          <input type="text" name="title" placeholder="Título (ex: Maria Bonita — Salão de Beleza)" required>
+          <input type="text" name="category" placeholder="Categoria (ex: Site, Cartão Google)">
+          <textarea name="description" rows="2" placeholder="Breve descrição do projeto"></textarea>
+          <input type="text" name="image_url" placeholder="URL da imagem (opcional)">
+          <input type="text" name="link_url" placeholder="Link para o projeto (opcional)">
+          <input type="number" name="sort_order" placeholder="Ordem (maior = mais acima)" value="1">
+          <button type="submit">Adicionar</button>
+        </form>
+      </div>
+
+      <div class="admin-col" style="grid-column: 1 / -1;">
+        <h2>Trabalhos (<%= items.length %>)</h2>
+        <div class="portfolio-admin-grid">
+          <% items.forEach(p => { %>
+            <div class="lead-card">
+              <p class="lead-name"><%= p.title %></p>
+              <p class="lead-contact"><%= p.category || 'Sem categoria' %></p>
+              <% if (p.description) { %><p class="lead-msg"><%= p.description %></p><% } %>
+              <form method="POST" action="/gestao/trabalhos/<%= p.id %>/apagar" onsubmit="return confirm('Apagar este trabalho?')">
+                <button type="submit" class="btn-danger-link">Apagar</button>
+              </form>
+            </div>
+          <% }) %>
+          <% if (!items.length) { %><p class="empty">Nenhum trabalho adicionado ainda.</p><% } %>
+        </div>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

@@ -68,16 +68,11 @@
   frontDisc.position.z = 0.02;
   group.add(frontDisc);
 
-  // Back face — same badge artwork, facing the opposite way. Rotating the mesh
-  // 180° makes it face backward, and flipping its texture horizontally cancels
-  // out the mirroring that rotation would otherwise cause — so it reads correctly,
-  // not backwards, when the coin turns around.
-  const backTex = texLoader.load('/img/badge.png');
-  backTex.wrapS = THREE.RepeatWrapping;
-  backTex.repeat.x = -1;
-  backTex.offset.x = 1;
+  // Back face — same badge artwork. A pure 180° rotation (no texture flip needed —
+  // the rotation itself already yields the correctly-oriented, non-mirrored image
+  // when viewed from behind).
   const backFaceMat = new THREE.MeshBasicMaterial({
-    map: backTex, transparent: true
+    map: badgeTex, transparent: true
   });
   const backFaceDisc = new THREE.Mesh(frontGeo.clone(), backFaceMat);
   backFaceDisc.rotation.y = Math.PI;

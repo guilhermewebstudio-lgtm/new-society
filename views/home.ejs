@@ -23,7 +23,7 @@
   <main>
     <section class="hero">
       <div class="hero-glow"></div>
-      <div class="vertical-label">Estúdio digital · Lisboa</div>
+      <div class="vertical-label"><%= t('hero_eyebrow') %></div>
 
       <div class="hero-coin-stage" id="heroCoinStage">
         <div class="badge-ring-orbit orbit-1"></div>
@@ -36,21 +36,21 @@
       </div>
 
       <h1 class="hero-title">
-        <span class="outline-text">A tua marca merece</span>
-        <span class="metal-text">Presença digital.</span>
+        <span class="outline-text"><%= t('hero_line1') %></span>
+        <span class="metal-text"><%= t('hero_line2') %></span>
       </h1>
-      <p class="hero-sub">Sites que convertem e cartões que trazem avaliações — duas ferramentas, um só ecossistema, construídas de raiz para o teu negócio.</p>
+      <p class="hero-sub"><%= t('hero_sub') %></p>
 
       <div class="hero-actions">
-        <a href="/sites" class="btn-dark">Ver sites</a>
-        <a href="/cartoes" class="btn-outline">Ver cartões Google</a>
+        <a href="/sites" class="btn-dark"><%= t('hero_btn_sites') %></a>
+        <a href="/cartoes" class="btn-outline"><%= t('hero_btn_cards') %></a>
       </div>
     </section>
 
     <section class="services-index" id="servicos">
       <div class="services-heading">
-        <h2>O que fazemos</h2>
-        <span>2 serviços · 1 ecossistema</span>
+        <h2><%= t('services_title') %></h2>
+        <span><%= t('services_sub') %></span>
       </div>
 
       <div class="showcase-grid">
@@ -59,9 +59,9 @@
           <div class="showcase-visual">
             <img src="/img/badge.png" alt="Sites New Society" class="mark-visual">
           </div>
-          <h3>Sites</h3>
-          <p>Websites profissionais e à medida, prontos para converter visitantes em clientes.</p>
-          <span class="showcase-cta">Ver sites <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3><%= t('sites_title') %></h3>
+          <p><%= t('sites_desc') %></p>
+          <span class="showcase-cta"><%= t('sites_cta') %> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
 
         <a href="/cartoes" class="showcase-panel">
@@ -72,9 +72,9 @@
               <div class="flip-face flip-back"><img src="/img/card-back.png" alt="Cartão de avaliações Google — verso"></div>
             </div>
           </div>
-          <h3>Cartões Google</h3>
-          <p>Cartões NFC e QR que recolhem avaliações Google num único toque.</p>
-          <span class="showcase-cta">Ver cartões <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
+          <h3><%= t('cards_title') %></h3>
+          <p><%= t('cards_desc') %></p>
+          <span class="showcase-cta"><%= t('cards_cta') %> <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span>
         </a>
       </div>
     </section>
@@ -82,23 +82,23 @@
     <section class="about" id="sobre">
       <div class="about-inner">
         <div class="about-text">
-          <span class="section-mark">Quem somos</span>
-          <h2>Ferramentas digitais que normalmente só as grandes marcas têm.</h2>
-          <p>A New Society é uma equipa focada em dar a pequenos e médios negócios um design cuidado, tecnologia sólida e resultados mensuráveis. Cada projeto é construído de raiz — sem templates genéricos.</p>
+          <span class="section-mark"><%= t('about_label') %></span>
+          <h2><%= t('about_title') %></h2>
+          <p><%= t('about_text') %></p>
         </div>
         <div class="about-stats">
-          <div class="stat-card"><strong>100%</strong><span>Projetos à medida</span></div>
-          <div class="stat-card"><strong>2</strong><span>Serviços, um ecossistema</span></div>
-          <div class="stat-card"><strong>PT/EN</strong><span>Suporte bilingue</span></div>
-          <div class="stat-card"><strong>Lisboa</strong><span>Equipa local</span></div>
+          <div class="stat-card"><strong>100%</strong><span><%= t('stat_custom') %></span></div>
+          <div class="stat-card"><strong>2</strong><span><%= t('stat_ecosystem') %></span></div>
+          <div class="stat-card"><strong>PT/EN</strong><span><%= t('stat_bilingual') %></span></div>
+          <div class="stat-card"><strong>Lisboa</strong><span><%= t('stat_local') %></span></div>
         </div>
       </div>
     </section>
 
     <section class="contact" id="contacto">
       <div class="contact-inner">
-        <h2>Vamos falar do teu negócio</h2>
-        <p class="contact-lead">Conta-nos o que precisas e respondemos em breve com uma proposta.</p>
+        <h2><%= t('contact_title') %></h2>
+        <p class="contact-lead"><%= t('contact_lead') %></p>
         <form id="contactForm" class="contact-form">
           <div class="form-row">
             <input type="text" name="name" placeholder="Nome" required>
@@ -113,7 +113,7 @@
             </select>
           </div>
           <textarea name="message" placeholder="Conta-nos sobre o teu negócio..." rows="4"></textarea>
-          <button type="submit">Enviar pedido</button>
+          <button type="submit"><%= t('contact_submit') %></button>
           <p class="form-status" id="formStatus"></p>
         </form>
       </div>

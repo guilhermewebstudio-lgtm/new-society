@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="admin-body">
+  <header class="admin-nav">
+    <a href="/" class="nav-brand"><img src="/img/badge.png" alt="New Society" class="nav-icon-img"><span class="nav-wordmark">GESTÃO</span></a>
+    <a href="/gestao/sair" class="btn-ghost">Sair</a>
+  </header>
+
+  <main class="admin-main">
+    <h1>Preços</h1>
+    <p class="admin-sub">Estes preços aparecem na página pública "/precos".</p>
+
+    <%- include('partials/tabs') %>
+
+    <div class="admin-columns three">
+      <div class="admin-col">
+        <h2>Sites</h2>
+        <% prices.filter(p => p.service === 'sites').forEach(p => { %>
+          <div class="lead-card">
+            <form method="POST" action="/gestao/precos/<%= p.id %>/editar" class="price-edit-form">
+              <input type="hidden" name="service" value="sites">
+              <input type="text" name="name" value="<%= p.name %>" placeholder="Nome do plano">
+              <input type="text" name="price" value="<%= p.price %>" placeholder="Preço (ex: €490)">
+              <textarea name="description" rows="2" placeholder="Descrição"><%= p.description || '' %></textarea>
+              <input type="number" name="sort_order" value="<%= p.sort_order %>" placeholder="Ordem">
+              <div class="price-edit-actions">
+                <button type="submit">Guardar</button>
+              </div>
+            </form>
+            <form method="POST" action="/gestao/precos/<%= p.id %>/apagar" onsubmit="return confirm('Apagar este preço?')">
+              <button type="submit" class="btn-danger-link">Apagar</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="admin-col">
+        <h2>Cartões Google</h2>
+        <% prices.filter(p => p.service === 'cartoes').forEach(p => { %>
+          <div class="lead-card">
+            <form method="POST" action="/gestao/precos/<%= p.id %>/editar" class="price-edit-form">
+              <input type="hidden" name="service" value="cartoes">
+              <input type="text" name="name" value="<%= p.name %>" placeholder="Nome do plano">
+              <input type="text" name="price" value="<%= p.price %>" placeholder="Preço (ex: €25)">
+              <textarea name="description" rows="2" placeholder="Descrição"><%= p.description || '' %></textarea>
+              <input type="number" name="sort_order" value="<%= p.sort_order %>" placeholder="Ordem">
+              <div class="price-edit-actions">
+                <button type="submit">Guardar</button>
+              </div>
+            </form>
+            <form method="POST" action="/gestao/precos/<%= p.id %>/apagar" onsubmit="return confirm('Apagar este preço?')">
+              <button type="submit" class="btn-danger-link">Apagar</button>
+            </form>
+          </div>
+        <% }) %>
+      </div>
+
+      <div class="admin-col">
+        <h2>Adicionar novo</h2>
+        <form method="POST" action="/gestao/precos/novo" class="price-edit-form">
+          <select name="service">
+            <option value="sites">Sites</option>
+            <option value="cartoes">Cartões Google</option>
+          </select>
+          <input type="text" name="name" placeholder="Nome do plano" required>
+          <input type="text" name="price" placeholder="Preço (ex: €490 ou Sob consulta)" required>
+          <textarea name="description" rows="2" placeholder="Descrição"></textarea>
+          <input type="number" name="sort_order" placeholder="Ordem (1, 2, 3...)" value="1">
+          <button type="submit">Adicionar preço</button>
+        </form>
+      </div>
+    </div>
+  </main>
+</body>
+</html>

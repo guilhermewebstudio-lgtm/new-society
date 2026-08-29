@@ -1,0 +1,8 @@
+<nav class="admin-tabs">
+  <a href="/gestao" class="admin-tab <%= typeof activeTab !== 'undefined' && activeTab === 'pedidos' ? 'active' : '' %>">Pedidos</a>
+  <a href="/gestao/marcacoes" class="admin-tab <%= typeof activeTab !== 'undefined' && activeTab === 'marcacoes' ? 'active' : '' %>">Marcações</a>
+  <a href="/gestao/precos" class="admin-tab <%= typeof activeTab !== 'undefined' && activeTab === 'precos' ? 'active' : '' %>">Preços</a>
+  <a href="/gestao/horarios" class="admin-tab <%= typeof activeTab !== 'undefined' && activeTab === 'horarios' ? 'active' : '' %>">Horários</a>
+  <a href="/gestao/trabalhos" class="admin-tab <%= typeof activeTab !== 'undefined' && activeTab === 'trabalhos' ? 'active' : '' %>">Trabalhos</a>
+  <a href="/gestao/email" class="admin-tab <%= typeof activeTab !== 'undefined' && activeTab === 'email' ? 'active' : '' %>">Enviar email</a>
+</nav>

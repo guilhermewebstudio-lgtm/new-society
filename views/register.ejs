@@ -45,7 +45,12 @@
           </div>
           <div class="auth-field">
             <label for="password">Palavra-passe</label>
-            <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+            <div class="password-field">
+              <input type="password" id="password" name="password" placeholder="Mínimo 6 caracteres" required minlength="6">
+              <button type="button" class="password-toggle" data-target="password" aria-label="Mostrar palavra-passe">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7Z"/><circle cx="12" cy="12" r="3"/></svg>
+              </button>
+            </div>
           </div>
           <button type="submit">Criar conta</button>
         </form>
@@ -53,5 +58,6 @@
       </div>
     </div>
   </div>
+  <script src="/js/main.js" defer></script>
 </body>
 </html>

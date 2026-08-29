@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('../partials/head') %>
+</head>
+<body class="admin-body">
+  <header class="admin-nav">
+    <a href="/" class="nav-brand"><img src="/img/badge.png" alt="New Society" class="nav-icon-img"><span class="nav-wordmark">GESTÃO</span></a>
+    <a href="/gestao/sair" class="btn-ghost">Sair</a>
+  </header>
+
+  <main class="admin-main">
+    <h1>Enviar email</h1>
+    <p class="admin-sub">Vai para todos os utilizadores registados (<strong><%= usersTotal %></strong>). Formatado automaticamente com a nossa marca.</p>
+
+    <%- include('partials/tabs') %>
+
+    <% if (sentInfo) { %>
+      <% if (sentInfo.ok) { %>
+        <p class="form-success" style="max-width:600px;">Email enviado com sucesso a <%= sentInfo.count %> utilizador(es).</p>
+      <% } else { %>
+        <p class="form-error" style="max-width:600px;"><%= sentInfo.message %></p>
+      <% } %>
+    <% } %>
+
+    <div class="email-layout">
+      <form method="POST" action="/gestao/email" class="price-edit-form email-form">
+        <label class="email-label">Assunto</label>
+        <input type="text" name="subject" value="<%= settings.subject %>" required>
+        <label class="email-label">Mensagem</label>
+        <textarea name="body" rows="10" required><%= settings.body %></textarea>
+        <button type="submit">Guardar e enviar a todos</button>
+      </form>
+
+      <div class="email-preview">
+        <span class="email-preview-label">Pré-visualização</span>
+        <div class="email-preview-card">
+          <img src="/img/badge.png" alt="New Society" class="email-preview-badge">
+          <p class="email-preview-brand">NEW SOCIETY</p>
+          <h3 id="previewSubject"><%= settings.subject %></h3>
+          <p id="previewBody"><%= settings.body %></p>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script>
+    const subjInput = document.querySelector('input[name="subject"]');
+    const bodyInput = document.querySelector('textarea[name="body"]');
+    const pSubj = document.getElementById('previewSubject');
+    const pBody = document.getElementById('previewBody');
+    if (subjInput) subjInput.addEventListener('input', () => pSubj.textContent = subjInput.value);
+    if (bodyInput) bodyInput.addEventListener('input', () => pBody.textContent = bodyInput.value);
+  </script>
+</body>
+</html>

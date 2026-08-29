@@ -4,6 +4,17 @@ if (intro) {
   setTimeout(() => intro.remove(), 4500);
 }
 
+// Password show/hide toggle
+document.querySelectorAll('.password-toggle').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const input = document.getElementById(btn.dataset.target);
+    if (!input) return;
+    const showing = input.type === 'text';
+    input.type = showing ? 'password' : 'text';
+    btn.classList.toggle('showing', !showing);
+  });
+});
+
 // Mobile nav menu
 const navBurger = document.getElementById('navBurger');
 const mobileMenu = document.getElementById('mobileMenu');

@@ -11,7 +11,9 @@
 
   <main class="admin-main">
     <h1>Painel de gestão</h1>
-    <p class="admin-sub">Total de pedidos: <strong><%= total %></strong></p>
+    <p class="admin-sub">Pedidos: <strong><%= total %></strong> · Marcações: <strong><%= bookingsTotal %></strong> · Utilizadores: <strong><%= usersTotal %></strong></p>
+
+    <%- include('partials/tabs') %>
 
     <div class="admin-columns">
       <div class="admin-col">

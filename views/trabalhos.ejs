@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+<%- include('partials/head') %>
+</head>
+<body>
+<% var active = 'trabalhos' %>
+<%- include('partials/nav') %>
+
+<main class="inner-page">
+  <section class="page-hero">
+    <div class="eyebrow-pill" style="margin-left:auto;margin-right:auto;"><span class="dot"></span> Portfólio</div>
+    <h1>Trabalhos<br>realizados.</h1>
+    <p class="page-sub">Alguns dos projetos que já construímos para negócios locais.</p>
+  </section>
+
+  <section class="portfolio-grid-section">
+    <% if (items.length) { %>
+      <div class="portfolio-grid">
+        <% items.forEach(p => { %>
+          <div class="portfolio-card">
+            <% if (p.image_url) { %>
+              <div class="portfolio-img"><img src="<%= p.image_url %>" alt="<%= p.title %>"></div>
+            <% } else { %>
+              <div class="portfolio-img portfolio-img-placeholder"><img src="/img/badge.png" alt="New Society"></div>
+            <% } %>
+            <div class="portfolio-info">
+              <% if (p.category) { %><span class="portfolio-category"><%= p.category %></span><% } %>
+              <h3><%= p.title %></h3>
+              <% if (p.description) { %><p><%= p.description %></p><% } %>
+              <% if (p.link_url) { %><a href="<%= p.link_url %>" target="_blank" rel="noopener" class="portfolio-link">Ver projeto →</a><% } %>
+            </div>
+          </div>
+        <% }) %>
+      </div>
+    <% } else { %>
+      <p class="empty" style="text-align:center;padding:60px 0;">Em breve vamos mostrar aqui os nossos trabalhos.</p>
+    <% } %>
+  </section>
+
+  <section class="cta-band">
+    <h2>Queres ser o próximo caso de sucesso?</h2>
+    <a href="/#contacto" class="btn-dark">Pedir orçamento</a>
+  </section>
+</main>
+
+<%- include('partials/footer') %>
+<%- include('partials/chatbot') %>
+<script src="/js/main.js" defer></script>
+<script src="/js/scroll.js" defer></script>
+</body>
+</html>

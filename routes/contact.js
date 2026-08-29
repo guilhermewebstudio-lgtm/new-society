@@ -5,9 +5,10 @@ const { pool } = require('../db');
 router.post('/contacto', async (req, res) => {
   const { name, email, phone, interest, message } = req.body;
   try {
+    const userId = req.session.user ? req.session.user.id : null;
     await pool.query(
-      'INSERT INTO leads (name, email, phone, interest, message) VALUES ($1,$2,$3,$4,$5)',
-      [name, email, phone || null, interest || 'geral', message || null]
+      'INSERT INTO leads (user_id, name, email, phone, interest, message) VALUES ($1,$2,$3,$4,$5,$6)',
+      [userId, name, email, phone || null, interest || 'geral', message || null]
     );
     res.json({ ok: true });
   } catch (err) {

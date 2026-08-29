@@ -2,8 +2,10 @@ require('dotenv').config();
 const express = require('express');
 const session = require('express-session');
 const pgSession = require('connect-pg-simple')(session);
+const cookieParser = require('cookie-parser');
 const path = require('path');
 const { pool, init } = require('./db');
+const { makeT } = require('./i18n');
 
 const app = express();
 app.set('trust proxy', 1);
@@ -12,6 +14,7 @@ app.set('views', path.join(__dirname, 'views'));
 
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
+app.use(cookieParser());
 app.use(express.static(path.join(__dirname, 'public')));
 
 app.use(session({
@@ -28,12 +31,16 @@ app.use(session({
 
 app.use((req, res, next) => {
   res.locals.user = req.session.user || null;
+  res.locals.lang = req.cookies && req.cookies.lang === 'en' ? 'en' : 'pt';
+  res.locals.t = makeT(res.locals.lang);
   next();
 });
 
 app.use('/', require('./routes/main'));
 app.use('/', require('./routes/auth'));
 app.use('/', require('./routes/contact'));
+app.use('/', require('./routes/booking'));
+app.use('/', require('./routes/account'));
 app.use('/gestao', require('./routes/admin'));
 app.use('/api', require('./routes/chatbot'));
 
